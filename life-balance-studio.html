@@ -31,8 +31,8 @@
   --purple:#AF52DE;
   --radius:14px;
   --radius-lg:22px;
-  --shadow:0 1px 3px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
-  --shadow-card:0 1px 2px rgba(0,0,0,.04),0 4px 12px rgba(0,0,0,.05);
+  --shadow:0 1px 2px rgba(0,0,0,.03);
+  --shadow-card:0 1px 2px rgba(0,0,0,.03);
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
   --safe-bottom:env(safe-area-inset-bottom,0px);
 }
@@ -57,8 +57,7 @@ input,textarea{font-family:inherit;}
 /* ===== 侧边栏 ===== */
 .sidebar{
   position:absolute;top:0;left:0;bottom:0;width:280px;
-  background:rgba(255,255,255,.96);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  background:#FFFFFF;
   transform:translateX(-100%);
   transition:transform .25s cubic-bezier(.32,.72,0,1);
   z-index:100;display:flex;flex-direction:column;
@@ -98,9 +97,8 @@ input,textarea{font-family:inherit;}
   height:44px;flex-shrink:0;
   display:flex;align-items:center;justify-content:space-between;
   padding:0 8px;
-  background:rgba(242,242,247,.85);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border-bottom:.5px solid transparent;
+  background:#F7F7FA;
+  border-bottom:.5px solid #E5E5EA;
   position:relative;z-index:10;
 }
 .topbar.scrolled{border-bottom-color:var(--separator);}
@@ -112,79 +110,110 @@ input,textarea{font-family:inherit;}
 .topbar-btn:active{background:rgba(0,0,0,.06);transform:scale(.92);}
 .topbar-title{font-size:17px;font-weight:600;text-align:center;flex:1;}
 
-.content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 120px;}
+.content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding:0 16px 110px;}
 .content::-webkit-scrollbar{width:0;}
 
-/* ===== 底部悬浮操作栏 ===== */
+/* ===== 底部紧凑三按钮栏（零 blur，GPU 合成友好） ===== */
 .fab-bar{
   position:absolute;left:0;right:0;bottom:0;
-  padding:10px 16px calc(10px + var(--safe-bottom));
-  background:rgba(255,255,255,.88);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  padding:8px 16px calc(8px + var(--safe-bottom));
+  background:rgba(255,255,255,.94);
   border-top:.5px solid var(--separator);
-  display:flex;gap:10px;z-index:20;
+  display:flex;gap:8px;z-index:20;
   transform:translateY(0);transition:transform .25s ease;
+}
+.fab-bar::before{
+  content:"";position:absolute;left:0;right:0;top:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,122,255,.10),transparent);
+  pointer-events:none;
 }
 .fab-bar.hidden{transform:translateY(120%);}
 .fab-btn{
-  flex:1;height:50px;border-radius:14px;
-  font-size:16px;font-weight:600;
-  display:flex;align-items:center;justify-content:center;gap:6px;
+  flex:1;height:44px;border-radius:12px;
+  font-size:13px;font-weight:600;letter-spacing:.1px;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  white-space:nowrap;border:.5px solid rgba(0,0,0,.04);
   transition:transform .1s,opacity .15s;
 }
 .fab-btn:active{transform:scale(.96);}
-.fab-expense{background:#FFF1F0;color:var(--red);}
-.fab-checkin{background:#F0FFF4;color:var(--green);}
+.fab-expense{background:#FFF6F5;color:#D84B3E;}
+.fab-checkin{background:#F1FBF4;color:#248A46;}
 .fab-checkin.timing{background:#FFEBEE;color:var(--red);animation:pulse 1.5s infinite;}
+.fab-intel{background:#F5F6FA;color:#3C3C43;}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.7;}}
 
-/* ===== 通用卡片 ===== */
+/* ===== 通用卡片：浅灰/白底微边框 ===== */
 .card{
   background:var(--card);border-radius:var(--radius);
+  border:1px solid #ECECF0;
   box-shadow:var(--shadow-card);
-  padding:18px;margin-bottom:12px;
+  padding:16px;margin-bottom:10px;
 }
 .card-title{font-size:13px;color:var(--label-3);font-weight:500;margin-bottom:10px;}
 .section-title{
-  font-size:22px;font-weight:700;padding:20px 4px 12px;
+  font-size:22px;font-weight:700;padding:18px 4px 10px;
   letter-spacing:-.3px;
 }
 
-/* ===== 首页 ===== */
-.home-header{padding:8px 4px 4px;font-size:13px;color:var(--label-3);}
+/* ===== 语义浅 tint 卡片（低饱和底 + 左 3px 语义色条） ===== */
+.tint-card{
+  border-radius:14px;border:1px solid transparent;border-left-width:3px;
+  padding:12px 14px;margin-bottom:10px;contain:layout paint;
+}
+.tint-blue{background:#F3F8FF;border-color:#DCEAFF;border-left-color:#007AFF;}
+.tint-orange{background:#FFF8EE;border-color:#F8E7CF;border-left-color:#FF9500;}
+.tint-purple{background:#F8F4FF;border-color:#E9DDF8;border-left-color:#AF52DE;}
+.tint-green{background:#F2FBF5;border-color:#D9F0E1;border-left-color:#34C759;}
+.tint-red{background:#FFF5F4;border-color:#FADDD9;border-left-color:#FF3B30;}
 
-/* 财务核心卡 */
+/* ===== 紧凑统计条（高留白 + 强字重层级） ===== */
+.stat-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  background:#F7F7FA;border:1px solid #EBEBF0;border-radius:14px;
+  padding:10px 0;margin:0 0 10px;
+}
+.stat-cell{text-align:center;position:relative;}
+.stat-cell+.stat-cell::before{
+  content:"";position:absolute;left:0;top:14%;bottom:14%;width:.5px;background:#DCDCE2;
+}
+.stat-num{font-size:21px;font-weight:700;line-height:1.2;color:var(--label);font-variant-numeric:tabular-nums;}
+.stat-lab{font-size:11px;color:var(--label-3);margin-top:3px;}
+
+/* ===== 首页 ===== */
+.home-header{padding:6px 4px 2px;font-size:13px;color:var(--label-3);}
+
+/* 金币大盘（瘦身：浅蓝 tint + 左细蓝条 + 轻量数据深挖入口） */
 .money-hero{
-  background:var(--card);border-radius:var(--radius-lg);
-  padding:24px 20px;margin-bottom:14px;
-  box-shadow:var(--shadow);position:relative;overflow:hidden;
+  background:#F3F8FF;border:1px solid #DCEAFF;border-left:3px solid #007AFF;
+  border-radius:16px;padding:14px 16px;margin-bottom:10px;
+  contain:layout paint;
 }
-.money-hero::before{
-  content:"";position:absolute;top:-40px;right:-40px;
-  width:160px;height:160px;border-radius:50%;
-  background:radial-gradient(circle,rgba(0,122,255,.06),transparent 70%);
-}
-.money-hero-label{font-size:13px;color:var(--label-3);font-weight:500;}
-.money-hero-row{display:flex;align-items:flex-end;justify-content:space-between;margin-top:6px;}
-.money-hero-saved{font-size:34px;font-weight:700;letter-spacing:-1px;}
-.money-hero-saved .currency{font-size:20px;font-weight:600;margin-right:2px;}
-.money-hero-target{font-size:13px;color:var(--label-3);margin-top:4px;}
-.ring-wrap{width:96px;height:96px;position:relative;flex-shrink:0;}
-.ring-bg{stroke:#EEF0F4;stroke-width:10;fill:none;}
-.ring-fg{stroke:var(--blue);stroke-width:10;fill:none;stroke-linecap:round;
+.money-hero-label{font-size:12px;color:#3A6EA5;font-weight:600;}
+.money-hero-row{display:flex;align-items:center;justify-content:space-between;margin-top:6px;}
+.money-hero-saved{font-size:30px;font-weight:700;letter-spacing:-.8px;line-height:1.15;}
+.money-hero-saved .currency{font-size:18px;font-weight:600;margin-right:2px;}
+.money-hero-target{font-size:12px;color:var(--label-3);margin-top:3px;}
+.ring-wrap{width:64px;height:64px;position:relative;flex-shrink:0;}
+.ring-bg{stroke:#E3EEFB;stroke-width:8;fill:none;}
+.ring-fg{stroke:var(--blue);stroke-width:8;fill:none;stroke-linecap:round;
   transform:rotate(-90deg);transform-origin:center;
-  transition:stroke-dashoffset .6s cubic-bezier(.4,0,.2,1);}
+  transition:stroke-dashoffset .3s ease-out;}
 .ring-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-size:15px;font-weight:700;color:var(--blue);}
+  font-size:12px;font-weight:700;color:var(--blue);}
 
 .diff-block{
-  margin-top:18px;padding-top:16px;border-top:.5px solid var(--separator);
-  display:flex;align-items:baseline;gap:8px;
+  margin-top:8px;padding-top:7px;border-top:.5px solid #DCEAFF;
+  display:flex;align-items:baseline;gap:6px;
 }
-.diff-label{font-size:14px;color:var(--label-3);}
-.diff-value{font-size:36px;font-weight:800;color:var(--blue);letter-spacing:-1px;}
-.diff-value .currency{font-size:22px;margin-right:2px;}
-.diff-tail{font-size:13px;color:var(--label-3);margin-left:auto;}
+.diff-label{font-size:12px;color:var(--label-3);}
+.diff-value{font-size:16px;font-weight:700;color:var(--blue);letter-spacing:-.3px;}
+.diff-value .currency{font-size:12px;margin-right:1px;}
+.diff-tail{font-size:11px;color:var(--label-3);margin-left:auto;}
+.data-deep-link{
+  font-size:11px;color:#3A6EA5;font-weight:600;white-space:nowrap;
+  cursor:pointer;padding:2px 4px;border-radius:6px;
+}
+.data-deep-link:active{background:rgba(0,122,255,.1);}
 
 /* 学习速览卡 */
 .study-card{display:flex;flex-direction:column;gap:10px;}
@@ -390,26 +419,26 @@ input,textarea{font-family:inherit;}
 }
 
 /* ===== 任务委托板块 ===== */
-.task-topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
-.task-add-btn{background:var(--blue);color:#fff;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;white-space:nowrap;}
+.task-topbar{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.task-add-btn{background:var(--blue);color:#fff;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:600;white-space:nowrap;}
 .task-search-wrap{flex:1;background:rgba(118,118,128,.12);border-radius:10px;padding:8px 12px;display:flex;align-items:center;gap:8px;min-width:0;}
 .task-search{flex:1;border:none;background:transparent;font-size:15px;min-width:0;}
 .task-search:focus{outline:none;}
-.task-clear-btn{background:rgba(255,59,48,.12);color:var(--red);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;white-space:nowrap;}
-.task-tabs{display:flex;gap:8px;margin-bottom:12px;}
-.task-tab{flex:1;text-align:center;padding:10px 2px;border-radius:12px;background:rgba(118,118,128,.12);font-size:13px;font-weight:700;color:var(--label-2);border:none;white-space:nowrap;transition:background .2s,color .2s;}
+.task-clear-btn{background:rgba(255,59,48,.12);color:var(--red);border-radius:10px;padding:7px 10px;font-size:13px;font-weight:600;white-space:nowrap;}
+.task-tabs{display:flex;gap:6px;margin-bottom:10px;}
+.task-tab{flex:1;text-align:center;padding:9px 2px;border-radius:12px;background:rgba(118,118,128,.12);font-size:13px;font-weight:700;color:var(--label-2);border:none;white-space:nowrap;transition:background .2s,color .2s;}
 .task-banner{border-radius:12px;padding:11px 14px;font-size:14px;font-weight:700;margin-bottom:12px;line-height:1.45;}
 .task-banner.orange{background:rgba(255,149,0,.16);color:#B25000;}
 .task-banner.green{background:rgba(52,199,89,.16);color:#1E8E3E;}
 .task-banner.blue{background:rgba(0,122,255,.12);color:#0062CC;}
 .task-banner.gold{background:rgba(255,204,0,.24);color:#936900;}
-.task-toolbar{display:flex;justify-content:flex-end;gap:10px;margin-bottom:12px;}
+.task-toolbar{display:flex;justify-content:flex-end;gap:6px;margin-bottom:10px;}
 .task-icon-btn{width:38px;height:38px;border-radius:11px;background:rgba(118,118,128,.12);font-size:17px;display:flex;align-items:center;justify-content:center;border:none;}
 .task-icon-btn.on{background:var(--blue);color:#fff;}
 /* 多选批量操作 */
-.task-selbar{position:sticky;bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--card);box-shadow:var(--shadow-card);border:1px solid var(--separator);z-index:5;}
+.task-selbar{position:sticky;bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding:8px 10px;border-radius:14px;background:var(--card);box-shadow:var(--shadow-card);border:1px solid var(--separator);z-index:5;}
 .task-sel-count{font-size:12px;font-weight:700;color:var(--label-2);}
-.tsb{font-size:12px;font-weight:700;padding:8px 11px;border-radius:9px;border:none;white-space:nowrap;}
+.tsb{font-size:11px;font-weight:700;padding:6px 9px;border-radius:9px;border:none;white-space:nowrap;}
 .tsb.primary{background:var(--blue);color:#fff;}
 .tsb.win{background:#FFB300;color:#fff;}
 .tsb.warn{background:rgba(255,149,0,.16);color:#FF9500;}
@@ -720,8 +749,8 @@ input,textarea{font-family:inherit;}
 .archive-stat{background:var(--bg);border-radius:10px;padding:10px 12px;}
 .archive-stat-label{font-size:12px;color:var(--label-3);margin-bottom:4px;}
 .archive-stat-val{font-size:18px;font-weight:700;}
-.archive-highlight{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FFF8E1,#FFECB3);border-radius:12px;padding:12px;margin-bottom:12px;}
-.archive-highlight.warn{background:linear-gradient(135deg,#FFEBEE,#FFCDD2);}
+.archive-highlight{display:flex;align-items:center;gap:12px;background:#FFF9EA;border-left:3px solid #FF9500;border-radius:12px;padding:12px;margin-bottom:12px;}
+.archive-highlight.warn{background:#FFF5F4;border-left:3px solid #FF3B30;}
 .archive-sub-title{font-size:14px;font-weight:600;color:var(--label-2);margin:10px 0 6px;}
 .archive-month-bars{display:flex;flex-direction:column;gap:6px;}
 .archive-month-bar{display:flex;align-items:center;gap:8px;}
@@ -771,13 +800,13 @@ input,textarea{font-family:inherit;}
 /* 月结金币下方双行算式（实际 / 预计），v3.4.1 */
 .gold-formula{
   margin-top:8px;padding-top:8px;
-  border-top:1px solid rgba(255,255,255,.15);
+  border-top:1px solid #DCEAFF;
   font-size:10.5px;line-height:1.6;
-  color:rgba(255,255,255,.6);
+  color:#4A6B8A;
   font-variant-numeric:tabular-nums;
 }
 .gold-formula-row{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.gold-formula-plan{color:rgba(255,255,255,.45);margin-top:1px;}
+.gold-formula-plan{color:#607D9C;margin-top:1px;}
 
 /* ===== 封印宝箱卡片（渐变紫金） ===== */
 .treasure-chest-card{
@@ -823,47 +852,6 @@ input,textarea{font-family:inherit;}
   transition:background .15s;
 }
 
-/* ===== 情报管理 · 极简三按钮 ===== */
-.dm-card{
-  background:var(--card);border-radius:18px;
-  padding:16px 14px 12px;margin-bottom:10px;
-  box-shadow:var(--shadow-card);
-}
-.dm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
-.dm-title{font-size:15px;font-weight:600;letter-spacing:.2px;}
-.dm-badge{
-  font-size:11px;color:var(--label-3);
-  background:rgba(120,120,128,.10);
-  padding:2px 8px;border-radius:8px;
-  font-variant-numeric:tabular-nums;
-}
-.dm-tip{font-size:11px;color:var(--label-3);line-height:1.55;margin-bottom:14px;}
-.dm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
-.dm-btn{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
-  padding:16px 4px;border-radius:14px;
-  background:rgba(120,120,128,.07);
-  border:.5px solid rgba(120,120,128,.18);
-  color:var(--label);
-  -webkit-tap-highlight-color:transparent;
-  transition:transform .12s ease,background .15s ease,border-color .15s ease;
-}
-.dm-btn:active{
-  background:rgba(0,122,255,.13);
-  border-color:rgba(0,122,255,.32);
-  transform:scale(.96);
-}
-.dm-ico{font-size:22px;line-height:1;display:block;}
-.dm-label{font-size:12px;font-weight:500;letter-spacing:.2px;white-space:nowrap;display:block;}
-.dm-foot{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-top:12px;font-size:11px;color:var(--label-3);
-}
-.dm-link{color:var(--blue);}
-@media (max-width:330px){
-  .dm-grid{grid-template-columns:1fr 1fr;}
-  .dm-btn:nth-child(3){grid-column:1 / -1;flex-direction:row;gap:8px;padding:14px 4px;}
-}
 </style>
 </head>
 <body>
@@ -920,10 +908,11 @@ input,textarea{font-family:inherit;}
     <!-- 内容区 -->
     <section class="content" id="content"></section>
 
-    <!-- 底部悬浮操作栏(仅首页) -->
+    <!-- 底部紧凑三按钮栏(仅首页) -->
     <footer class="fab-bar" id="fabBar">
       <button class="fab-btn fab-expense" id="fabExpense">🎁 奖励库</button>
       <button class="fab-btn fab-checkin" id="fabCheckin">⏱ 学习计时</button>
+      <button class="fab-btn fab-intel" id="fabIntel">💾 情报管理</button>
     </footer>
   </main>
 </div>
@@ -934,6 +923,7 @@ input,textarea{font-family:inherit;}
   <div class="sheet-handle"></div>
   <div class="sheet-content" id="sheetContent"></div>
 </div>
+<input type="file" id="importFileInput" accept=".json" style="display:none" onchange="importData(this)">
 
 <script>/* ===== Life Balance Studio · 核心逻辑 ===== */
 
@@ -1023,6 +1013,8 @@ const DB = {
 
   // 年度计划(按年存储)
   yearlyPlans: {},
+  // 年度目标清单（今年想做到的事情，按年存储）：{year:[{id,text,done,order,createdAt}]}
+  yearlyGoals: {},
 
   // 年度月结金币手动覆盖值
   yearGoldOverride:{},
@@ -1034,6 +1026,7 @@ const DB = {
     rewards:[],
     tasks:{},
     inspires:[],
+    freeInspirations:[],   // 纯随笔（不绑定书目）v3.5.0
     monthStats:{books:0,englishHours:0,inspires:0},
     taskCats:['英语','阅读','运动','技能','其他'],
     bookshelf:[],
@@ -1057,9 +1050,26 @@ const DB = {
 // ===== 数据持久化(localStorage) =====
 const STORAGE_KEY = 'life_balance_studio_v1';
 const DB_VERSION = 'v3_rebuild';
-const APP_VERSION = '3.4.2'; // App 版本号（用于自检测自刷新，与仓库根目录 version.json 保持一致）
+const APP_VERSION = '3.5.0'; // App 版本号（用于自检测自刷新，与仓库根目录 version.json 保持一致）
+
+// v3.5.0 新字段兜底：旧 localStorage / 旧备份导入后结构自动补齐
+function normalizeDB(){
+  if(!DB.study || typeof DB.study !== 'object') DB.study = {};
+  if(!Array.isArray(DB.study.freeInspirations)) DB.study.freeInspirations = [];
+  if(!Array.isArray(DB.study.bigGoals)) DB.study.bigGoals = [];
+  if(!DB.study.tasks || typeof DB.study.tasks !== 'object') DB.study.tasks = {};
+  if(!DB.yearlyGoals || typeof DB.yearlyGoals !== 'object') DB.yearlyGoals = {};
+  if(!DB.yearlyPlans || typeof DB.yearlyPlans !== 'object') DB.yearlyPlans = {};
+  DB.study.bigGoals.forEach(g=>{
+    if(!Array.isArray(g.generatedDates)) g.generatedDates = [];
+    if(!Array.isArray(g.skippedDates)) g.skippedDates = [];
+    if(!g.deferMap || typeof g.deferMap !== 'object') g.deferMap = {};
+    if(!Array.isArray(g.completedDates)) g.completedDates = Array.isArray(g.checkDates) ? g.checkDates.slice() : [];
+  });
+}
 
 function saveDB(){
+  normalizeDB();
   try {
     const dataToSave = JSON.stringify(DB);
     localStorage.setItem(STORAGE_KEY, dataToSave);
@@ -1270,6 +1280,7 @@ function loadDB(){
         if(loaded.study.monthStats) DB.study.monthStats = loaded.study.monthStats;
         if(loaded.study.tasks) DB.study.tasks = loaded.study.tasks;
         if(loaded.study.inspires) DB.study.inspires = loaded.study.inspires;
+        if(loaded.study.freeInspirations) DB.study.freeInspirations = loaded.study.freeInspirations;
         if(loaded.study.bookshelf){
           DB.study.bookshelf = loaded.study.bookshelf;
           // 兼容旧数据：给没有 inspirations 字段的书补上
@@ -1293,6 +1304,7 @@ function loadDB(){
     if(!Array.isArray(DB.motives) || !DB.motives.length) DB.motives = JSON.parse(JSON.stringify(DEFAULT_MOTIVES));
     // 动机体系升级：旧 ID 映射到新 ID，清除已废弃的细分
     migrateMotives();
+    normalizeDB();
     return true;
   } catch(e){
     console.error('加载失败:', e);
@@ -1837,27 +1849,42 @@ function renderHome(c){
 
   const timerStr = DB.study.timerActive ? formatTimerDuration(Date.now() - DB.study.timerStart) : '00:00:00';
 
+  const allInsp = getAllInspirations();
+  const monthInsp = allInsp.filter(i=>(i.date||'').startsWith(todayStr().slice(0,7))).length;
+  const freeCnt = getFreeInspirationCount();
+  const bookCnt = allInsp.length - freeCnt;
+
   c.innerHTML = `
     <div class="home-header">${fmtDate()}</div>
     <div class="section-title">今日战况</div>
 
+    <!-- 紧凑统计条 -->
+    <div class="stat-strip">
+      <div class="stat-cell"><div class="stat-num">${remaining}</div><div class="stat-lab">待办</div></div>
+      <div class="stat-cell"><div class="stat-num">${monthInsp}</div><div class="stat-lab">随笔</div></div>
+      <div class="stat-cell"><div class="stat-num">${progress}%</div><div class="stat-lab">进度</div></div>
+    </div>
+
+    <!-- 金币大盘（瘦身：浅蓝 tint + 左细蓝条 + 轻量数据深挖入口） -->
     <div class="money-hero">
-      <div class="money-hero-label">${isEnded?(isSuccess?'🎉 任务成功':'💔 任务失败'):'💰 金币大盘'}</div>
-      <div style="position:absolute;top:12px;right:12px;">
-        <button class="edit-btn" style="color:rgba(255,255,255,.7);font-size:13px;" onclick="editSavingsPlanHome()">编辑</button>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div class="money-hero-label">${isEnded?(isSuccess?'🎉 任务成功':'💔 任务失败'):'💰 金币大盘'}</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="data-deep-link" onclick="switchModule('finance')" title="${renderFinanceBrief(state.archiveYear)}">📊 数据深挖 ›</span>
+          <button class="edit-btn" style="color:#3A6EA5;font-size:12px;" onclick="editSavingsPlanHome()">编辑</button>
+        </div>
       </div>
       <div class="money-hero-row">
         <div>
           <div class="money-hero-saved"><span class="currency">¥</span>${fmtMoney(savedAmount)}</div>
-          <div class="money-hero-target">目标 ¥ ${fmtMoney(target)} · 已完成 ${progress}%</div>
-          <div style="font-size:12px;color:var(--label-3);margin-top:2px;">${DB.savingsPlan.startDate||'未设置'} → ${DB.savingsPlan.endDate||'未设置'}</div>
+          <div class="money-hero-target">目标 ¥ ${fmtMoney(target)} · ${DB.savingsPlan.startDate||'未设置'} → ${DB.savingsPlan.endDate||'未设置'}</div>
         </div>
         <div class="ring-wrap">
-          <svg width="96" height="96">
-            <circle class="ring-bg" cx="48" cy="48" r="40"></circle>
-            <circle class="ring-fg" cx="48" cy="48" r="40"
-              stroke-dasharray="${2*Math.PI*40}"
-              stroke-dashoffset="${2*Math.PI*40*Math.max(0,(1-progress/100))}"></circle>
+          <svg width="64" height="64">
+            <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
+            <circle class="ring-fg" cx="32" cy="32" r="26"
+              stroke-dasharray="${2*Math.PI*26}"
+              stroke-dashoffset="${2*Math.PI*26*Math.max(0,(1-progress/100))}"></circle>
           </svg>
           <div class="ring-text">${progress}%</div>
         </div>
@@ -1867,56 +1894,19 @@ function renderHome(c){
         <span class="diff-value"><span class="currency">¥</span>${fmtMoney(Math.max(0,diff))}</span>
         <span class="diff-tail">达成自由</span>
       </div>
-      <div style="margin-top:10px;padding:8px 12px;background:rgba(255,255,255,.12);border-radius:10px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;" onclick="switchModule('finance')">
+    </div>
+
+    <!-- 年度计划（含今年目标 / 长计划同步 / 今日待办） -->
+    ${renderYearPlanCard()}
+
+    <!-- 灵感随笔（解除书籍强绑定，可选标签关联） -->
+    <div class="tint-card tint-purple">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;" onclick="openInspirationTimeline()">
         <div style="flex:1;min-width:0;">
-          <div style="font-size:11px;color:rgba(255,255,255,.6);">📊 金币快报 · ${state.archiveYear}赛季</div>
-          <div style="font-size:12px;color:rgba(255,255,255,.9);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${renderFinanceBrief(state.archiveYear)}</div>
+          <div style="font-size:15px;font-weight:700;color:#6B4A9E;">💡 灵感随笔</div>
+          <div style="font-size:12px;color:var(--label-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${allInsp.length>0?'共 '+allInsp.length+' 条 · '+freeCnt+' 条纯随笔 · '+bookCnt+' 条读书笔记':'想到就记，不必先选书'}</div>
         </div>
-        <span style="font-size:12px;color:#FFD700;flex-shrink:0;margin-left:8px;font-weight:600;">数据深挖 ›</span>
-      </div>
-    </div>
-
-    <div class="card study-card">
-      <div class="card-title">今日待办 (${remaining})</div>
-      <div style="padding:4px 0 8px;">
-        ${(DB.study.tasks[todayStr()]||[]).filter(t=>!t.done).map(t=>'<div style="font-size:14px;color:var(--label-2);padding:3px 0;display:flex;align-items:center;gap:6px;"><span style="color:var(--orange);">•</span>'+t.text+'</div>').join('') || '<div style="font-size:14px;color:var(--label-3);">今日任务已清空 🎉</div>'}
-      </div>
-    </div>
-
-    <div class="card" style="padding:12px;margin-bottom:8px;cursor:pointer;" onclick="openInspirationTimeline()">
-      <div style="display:flex;align-items:center;justify-content:space-between;">
-        <div>
-          <div style="font-size:15px;font-weight:600;">💡 灵感随笔</div>
-          <div style="font-size:12px;color:var(--label-3);margin-top:2px;">${getAllInspirations().length>0?'共 '+getAllInspirations().length+' 条 · 涉及 '+getInspirationBookCount()+' 本书':'记下每一本书给你的启发'}</div>
-        </div>
-        <div style="font-size:20px;">${getAllInspirations().length>0?'📝':'✏️'}</div>
-      </div>
-    </div>
-
-    <!-- 数据管理 -->
-    <div class="dm-card">
-      <div class="dm-head">
-        <span class="dm-title">💾 情报管理</span>
-        <span class="dm-badge">v${APP_VERSION}</span>
-      </div>
-      <div class="dm-tip">数据只存在这台设备的浏览器里，换手机或清缓存前，先导出一份放着。</div>
-      <div class="dm-grid">
-        <button class="dm-btn" onclick="exportData()">
-          <span class="dm-ico">📤</span>
-          <span class="dm-label">导出数据</span>
-        </button>
-        <button class="dm-btn" onclick="document.getElementById('importFileInput').click()">
-          <span class="dm-ico">📥</span>
-          <span class="dm-label">导入数据</span>
-        </button>
-        <button class="dm-btn" onclick="checkUpdateTap()">
-          <span class="dm-ico">🔄</span>
-          <span class="dm-label">检查更新</span>
-        </button>
-      </div>
-      <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="importData(this)">
-      <div class="dm-foot">
-        <span>${lastExportLabel()}</span>
+        <button class="edit-btn" style="color:#6B4A9E;background:rgba(255,255,255,.75);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;flex-shrink:0;" onclick="event.stopPropagation();openQuickInspiration()">＋ 随笔</button>
       </div>
     </div>
   `;
@@ -2583,9 +2573,9 @@ function renderFinanceModule(c){
   c.innerHTML = `
     <div class="section-title">经济战报</div>
     <!-- 视图切换：经济战报 / 封存卷轴 -->
-    <div style="display:flex;gap:0;border-radius:10px;overflow:hidden;border:1px solid var(--separator);margin-bottom:8px;">
-      <button style="flex:1;padding:10px 0;font-size:14px;font-weight:600;border:none;background:${view==='report'?'linear-gradient(135deg,#5E5CE6,#AF52DE)':'var(--card)'};color:${view==='report'?'#fff':'var(--label-2)'};" onclick="state.financeView='report';renderFinanceModule(document.getElementById('content'))">📊 经济战报</button>
-      <button style="flex:1;padding:10px 0;font-size:14px;font-weight:600;border:none;background:${view==='archive'?'linear-gradient(135deg,#FF9500,#FF3B30)':'var(--card)'};color:${view==='archive'?'#fff':'var(--label-2)'};" onclick="state.financeView='archive';renderFinanceModule(document.getElementById('content'))">📜 封存卷轴</button>
+    <div style="display:flex;gap:6px;margin-bottom:8px;">
+      <button style="flex:1;padding:9px 0;font-size:13px;font-weight:600;border-radius:10px;border:1px solid ${view==='report'?'#DCEAFF':'#ECECF0'};background:${view==='report'?'#F3F8FF':'#FFFFFF'};color:${view==='report'?'#2C659E':'var(--label-2)'};" onclick="state.financeView='report';renderFinanceModule(document.getElementById('content'))">📊 经济战报</button>
+      <button style="flex:1;padding:9px 0;font-size:13px;font-weight:600;border-radius:10px;border:1px solid ${view==='archive'?'#F5D6B8':'#ECECF0'};background:${view==='archive'?'#FFF3E8':'#FFFFFF'};color:${view==='archive'?'#C25E00':'var(--label-2)'};" onclick="state.financeView='archive';renderFinanceModule(document.getElementById('content'))">📜 封存卷轴</button>
     </div>
     ${view === 'archive' ? renderArchiveModule() : renderFinanceReport(state.archiveYear)}
     <div style="height:20px;"></div>
@@ -2703,7 +2693,7 @@ function renderArchiveModule(){
       </div>
 
       <!-- ① 📜 赛季基本盘 · 家底盘点 -->
-      <div style="background:linear-gradient(135deg,#FFD70033,#FF950022);border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #FFD70044;">
+      <div style="background:#FFF9EA;border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #F4E3B8;border-left:3px solid #FF9500;">
         <div style="font-size:14px;font-weight:700;color:#B8860B;margin-bottom:8px;">📜 赛季基本盘 · 家底盘点</div>
         <div style="display:flex;gap:8px;margin-bottom:8px;">
           <div style="flex:1;text-align:center;background:rgba(255,255,255,.65);border-radius:8px;padding:8px 4px;">
@@ -2741,7 +2731,7 @@ function renderArchiveModule(){
       </div>
 
       <!-- ② 🔥 金币黑洞 TOP3 -->
-      <div style="background:linear-gradient(135deg,#ff950022,#ff3b3022);border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #ff950022;">
+      <div style="background:#FFF5F4;border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #FADDD9;border-left:3px solid #FF3B30;">
         <div style="font-size:14px;font-weight:700;color:#CC5500;margin-bottom:8px;">🔥 金币黑洞 TOP3 · 三大烧钱主类</div>
         ${top3.length ? top3.map(([k,v],i)=>{
           const pct = catTotal>0 ? Math.round(v/catTotal*100) : 0;
@@ -2766,11 +2756,14 @@ function renderArchiveModule(){
 
       <!-- ③ 🪞 灵魂拷问 · 动机真相 -->
       ${motiveRows.length ? `
-      <div style="background:linear-gradient(135deg,#FFE9C7,#FFD08A);border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #FFD08A;">
+      <div style="background:#FFF8EE;border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #F8E7CF;border-left:3px solid #FF9500;">
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
           <div style="font-size:14px;font-weight:700;color:#7A4A00;">🪞 灵魂拷问 · 动机真相</div>
           <div style="font-size:10px;color:rgba(122,74,0,.75);">总花费 ¥${fmtMoney(totalSpend)}</div>
         </div>
+        <details style="margin-top:6px;">
+          <summary style="font-size:11px;color:#B26A00;cursor:pointer;font-weight:600;">展开动机明细（${motiveRows.length} 项）›</summary>
+        <div style="margin-top:8px;">
         <div style="display:flex;justify-content:space-between;font-size:10px;color:rgba(122,74,0,.7);padding:0 0 4px 0;border-bottom:1px solid rgba(122,74,0,.15);margin-bottom:6px;">
           <span style="flex:1;">动机</span>
           <span style="width:74px;text-align:right;">金额</span>
@@ -2796,6 +2789,7 @@ function renderArchiveModule(){
             ${advPart>0 ? `<div style="font-size:10px;color:#C0392B;margin-top:2px;padding-left:2px;">↳ 其中超前/分期放大 ¥${fmtMoney(advPart)}（${mv>0?Math.round(advPart/mv*100):0}%）</div>` : ''}
           </div>`;
         }).join('')}
+        </div></details>
         ${rewardVerdict ? `
         <div style="margin-top:8px;padding:8px;background:rgba(255,255,255,.6);border-radius:8px;">
           <div style="font-size:11px;color:var(--label-3);margin-bottom:3px;">🎁 真实自我奖励（含分期放大部分）</div>
@@ -2809,7 +2803,7 @@ function renderArchiveModule(){
       </div>` : ''}
 
       <!-- ④ ⚠️ 越界警示 · 分期深渊 -->
-      <div style="background:linear-gradient(135deg,#ff3b3018,#00000018);border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #ff3b3022;">
+      <div style="background:#F7F7FA;border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #E5E5EA;border-left:3px solid #8E8E93;">
         <div style="font-size:14px;font-weight:700;color:#CC0000;margin-bottom:8px;">⚠️ 越界警示 · 分期深渊</div>
         <div style="display:flex;gap:8px;margin-bottom:8px;">
           <div style="flex:1;text-align:center;background:rgba(255,59,48,.12);border-radius:8px;padding:8px 4px;">
@@ -2832,7 +2826,7 @@ function renderArchiveModule(){
       </div>
 
       <!-- ⑤ 🎯 下赛季主线任务 -->
-      <div style="background:linear-gradient(135deg,#667eea22,#764ba222);border-radius:12px;padding:12px;border:1px solid #667eea22;">
+      <div style="background:#F4F5FF;border-radius:12px;padding:12px;border:1px solid #E2E5FA;border-left:3px solid #5E5CE6;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <div style="font-size:14px;font-weight:700;color:#5B4B8A;">🎯 下赛季主线任务 · ${nextYear}</div>
         </div>
@@ -3124,26 +3118,26 @@ function renderMoney(c){
     <!-- 单一整合卡片：月结金币 + 报酬 + 预算 + 战录 -->
     <div class="card" style="padding:0;overflow:hidden;">
 
-      <!-- 顶部：月结金币（渐变蓝主视觉） -->
-      <div style="background:linear-gradient(135deg,#007AFF,#5856D6);padding:16px;color:#fff;">
+      <!-- 顶部：月结金币（浅蓝 tint + 左细蓝条，保留色彩锚点） -->
+      <div style="background:#F3F8FF;border-left:3px solid #007AFF;border-bottom:.5px solid #DCEAFF;padding:14px 16px;color:var(--label);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <span style="font-size:14px;font-weight:600;color:rgba(255,255,255,.9);">💰 月结金币</span>
+          <span style="font-size:14px;font-weight:700;color:#2C659E;">💰 月结金币</span>
           <div style="display:flex;gap:6px;">
-            ${fin.goldOverride !== null ? `<button class="edit-btn" style="color:#FFD700;" onclick="resetGoldOverride()">恢复自动</button>` : ''}
-            <button class="edit-btn" style="color:#fff;" onclick="editGoldOverride()">覆盖</button>
+            ${fin.goldOverride !== null ? `<button class="edit-btn" style="color:#C78A00;" onclick="resetGoldOverride()">恢复自动</button>` : ''}
+            <button class="edit-btn" style="color:#2C659E;" onclick="editGoldOverride()">覆盖</button>
           </div>
         </div>
         <div style="display:flex;align-items:flex-end;justify-content:space-between;">
           <div>
-            <div style="font-size:11px;color:rgba(255,255,255,.6);">实际</div>
-            <div style="font-size:34px;font-weight:700;line-height:1.1;">¥${fmtMoney(fin.goldFinal)}</div>
+            <div style="font-size:11px;color:var(--label-3);">实际</div>
+            <div style="font-size:34px;font-weight:700;line-height:1.1;color:${fin.goldFinal<0?'#D84B3E':'#007AFF'};">¥${fmtMoney(fin.goldFinal)}</div>
           </div>
           <div style="text-align:right;">
-            <div style="font-size:11px;color:rgba(255,255,255,.6);">预计 · 固定基准</div>
-            <div style="font-size:18px;font-weight:600;color:${fin.goldPlanned<0?'rgba(255,183,183,.95)':'rgba(255,255,255,.9)'};">¥${fmtMoney(fin.goldPlanned)}</div>
+            <div style="font-size:11px;color:var(--label-3);">预计 · 固定基准</div>
+            <div style="font-size:18px;font-weight:600;color:${fin.goldPlanned<0?'#D84B3E':'#2C659E'};">¥${fmtMoney(fin.goldPlanned)}</div>
           </div>
         </div>
-        ${fin.goldOverride !== null ? '<div style="font-size:11px;color:#FFD700;margin-top:6px;">⚠️ 已手动覆盖</div>' : ''}
+        ${fin.goldOverride !== null ? '<div style="font-size:11px;color:#C78A00;margin-top:6px;">⚠️ 已手动覆盖</div>' : ''}
         <div class="gold-formula">
           <div class="gold-formula-row">实际 ＝ 工资 ¥${fmtMoney(fin.incomeActual)} ＋ 额外 ¥${fmtMoney(fin.bonusTotal||0)} − 超前 ¥${fmtMoney(advanceTotal)} − 消费 ¥${fmtMoney(normalTotal)} − 垫付 ¥${fmtMoney(companyAdvanceTotal)}</div>
           <div class="gold-formula-row gold-formula-plan">预计 ＝ 预计工资 ¥${fmtMoney(fin.incomePlanned)} − 预算 ¥${fmtMoney(fin.budget)} ＝ ¥${fmtMoney(fin.goldPlanned)}</div>
@@ -3164,7 +3158,7 @@ function renderMoney(c){
       </div>
 
       <!-- 额外收入（奖金/外快）：橙色高亮板块，ADHD 友好 -->
-      <div style="padding:12px 14px;border-bottom:.5px solid var(--separator);background:linear-gradient(135deg,#FFF4E0,#FFE9C7);">
+      <div style="padding:12px 14px;border-bottom:.5px solid #F8E7CF;border-left:3px solid #FF9500;background:#FFF8EE;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
           <span style="font-size:14px;font-weight:700;color:#B26A00;">💰 额外收入</span>
           <button class="edit-btn" style="color:#E8820C;font-weight:600;" onclick="openAddBonus()">＋ 添加额外收入</button>
@@ -3258,12 +3252,11 @@ function renderFinanceReport(year){
     return `
       <div class="card" style="padding:12px;margin-top:8px;margin-bottom:8px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
-          <div style="font-size:15px;font-weight:600;">📊 经济战报</div>
-          <div style="display:flex;align-items:center;gap:6px;">
+          <div style="display:flex;align-items:center;gap:6px;margin-left:auto;">
             <select class="sheet-input" style="width:84px;height:30px;padding:0 6px;font-size:13px;" onchange="state.archiveYear=parseInt(this.value);renderMoney(document.getElementById('content'))">
               ${yearOptions.map(yearOptionHtml).join('')}
             </select>
-            ${!DB.archive[String(year)] ? `<button style="height:30px;padding:0 12px;font-size:12px;font-weight:600;border:none;border-radius:8px;background:linear-gradient(135deg,#FF9500,#FF3B30);color:#fff;cursor:pointer;" onclick="confirmArchiveYear(${year})">📜 封存</button>` : '<span style="font-size:11px;color:var(--label-3);">已封存</span>'}
+            ${!DB.archive[String(year)] ? `<button style="height:30px;padding:0 12px;font-size:12px;font-weight:600;border:none;border-radius:8px;background:#FFF3E8;border:1px solid #F5D6B8;color:#C25E00;cursor:pointer;" onclick="confirmArchiveYear(${year})">📜 封存</button>` : '<span style="font-size:11px;color:var(--label-3);">已封存</span>'}
           </div>
         </div>
         <div style="text-align:center;padding:16px;color:var(--label-3);font-size:14px;">${year}赛季暂无财务数据${DB.archive[String(year)]?'（已归档，可在封存卷轴查看）':''}</div>
@@ -3312,17 +3305,16 @@ function renderFinanceReport(year){
   return `
     <div class="card" style="padding:12px;margin-top:8px;margin-bottom:8px;border:1px solid var(--separator);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
-        <div style="font-size:16px;font-weight:700;">📊 经济战报</div>
-        <div style="display:flex;align-items:center;gap:6px;">
+        <div style="display:flex;align-items:center;gap:6px;margin-left:auto;">
           <select class="sheet-input" style="width:84px;height:30px;padding:0 6px;font-size:13px;" onchange="state.archiveYear=parseInt(this.value);renderMoney(document.getElementById('content'))">
             ${yearOptions.map(yearOptionHtml).join('')}
           </select>
-          ${!DB.archive[String(year)] ? `<button style="height:30px;padding:0 12px;font-size:12px;font-weight:600;border:none;border-radius:8px;background:linear-gradient(135deg,#FF9500,#FF3B30);color:#fff;cursor:pointer;" onclick="confirmArchiveYear(${year})">📜 封存</button>` : '<span style="font-size:11px;color:var(--label-3);">已封存</span>'}
+          ${!DB.archive[String(year)] ? `<button style="height:30px;padding:0 12px;font-size:12px;font-weight:600;border:none;border-radius:8px;background:#FFF3E8;border:1px solid #F5D6B8;color:#C25E00;cursor:pointer;" onclick="confirmArchiveYear(${year})">📜 封存</button>` : '<span style="font-size:11px;color:var(--label-3);">已封存</span>'}
         </div>
       </div>
 
       <!-- 第一层 ① 👑 王座结算（年度战绩总览） -->
-      <div style="background:linear-gradient(135deg,#FFD70033,#FF950022);border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #FFD70044;">
+      <div style="background:#FFF9EA;border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #F4E3B8;border-left:3px solid #FF9500;">
         <div style="font-size:14px;font-weight:700;color:#B8860B;margin-bottom:8px;">👑 王座结算 · ${year}</div>
         <div style="display:flex;gap:8px;margin-bottom:10px;">
           <div style="flex:1;text-align:center;background:rgba(255,255,255,.65);border-radius:8px;padding:8px 4px;">
@@ -3355,7 +3347,7 @@ function renderFinanceReport(year){
       </div>
 
       <!-- 第一层 ② 🔮 预言vs现实（预算控制，保持不变） -->
-      <div style="background:linear-gradient(135deg,#667eea33,#764ba233);border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #667eea22;">
+      <div style="background:#F4F5FF;border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #E2E5FA;border-left:3px solid #5E5CE6;">
         <div style="font-size:14px;font-weight:700;color:#5B4B8A;margin-bottom:8px;">🔮 预言vs现实</div>
         <div style="display:flex;gap:8px;margin-bottom:8px;">
           <div style="flex:1;text-align:center;background:rgba(90,200,250,.12);border-radius:8px;padding:8px 4px;">
@@ -3393,11 +3385,14 @@ function renderFinanceReport(year){
 
       <!-- 第二层 🔪 欲望解剖台（动机真相） -->
       ${motiveRows.length ? `
-      <div style="background:linear-gradient(135deg,#FFE9C7,#FFD08A);border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #FFD08A;">
+      <div style="background:#FFF8EE;border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #F8E7CF;border-left:3px solid #FF9500;">
         <div style="margin-bottom:6px;">
           <div style="font-size:14px;font-weight:700;color:#7A4A00;">🔪 欲望解剖台</div>
           <div style="font-size:10px;color:rgba(122,74,0,.75);margin-top:2px;">总消费 ¥${fmtMoney(totalSpend)}${spendMonthsOfIncome>0?' · ≈'+spendMonthsOfIncome.toFixed(1)+'个月工资':''}</div>
         </div>
+        <details style="margin-top:6px;">
+          <summary style="font-size:11px;color:#B26A00;cursor:pointer;font-weight:600;">展开动机明细（${motiveRows.length} 项）›</summary>
+        <div style="margin-top:8px;">
         <div style="display:flex;justify-content:space-between;font-size:10px;color:rgba(122,74,0,.7);padding:0 0 4px 0;border-bottom:1px solid rgba(122,74,0,.15);margin-bottom:6px;">
           <span style="flex:1;">动机</span>
           <span style="width:74px;text-align:right;">金额</span>
@@ -3440,11 +3435,12 @@ function renderFinanceReport(year){
             </div>` : ''}
           </div>`;
         }).join('')}
+        </div></details>
         ${fogAmount>0.004 ? `<div style="font-size:10px;color:rgba(122,74,0,.65);margin-top:6px;border-top:1px solid rgba(122,74,0,.15);padding-top:5px;">💡 还有 ¥${fmtMoney(fogAmount)} 没记动机，整理旧记录时可顺手补上</div>` : ''}
       </div>` : ''}
 
       <!-- 第三层 ⚠️ 越界深渊 · 分期债务 -->
-      <div style="background:linear-gradient(135deg,#ff3b3018,#00000018);border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #ff3b3022;">
+      <div style="background:#F7F7FA;border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #E5E5EA;border-left:3px solid #8E8E93;">
         <div style="font-size:14px;font-weight:700;color:#CC0000;margin-bottom:8px;">⚠️ 越界深渊 · 分期债务</div>
         <div style="display:flex;gap:8px;margin-bottom:8px;">
           <div style="flex:1;text-align:center;background:rgba(255,59,48,.12);border-radius:8px;padding:8px 4px;">
@@ -3486,7 +3482,7 @@ function renderFinanceReport(year){
       </div>
 
       <!-- 第四层 🔥 资源消耗TOP榜（保持不变） -->
-      <div style="background:linear-gradient(135deg,#ff950022,#ff3b3022);border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #ff950022;">
+      <div style="background:#FFF5F4;border-radius:12px;padding:12px;margin-bottom:8px;border:1px solid #FADDD9;border-left:3px solid #FF3B30;">
         <div style="font-size:14px;font-weight:700;color:#CC5500;margin-bottom:8px;">🔥 资源消耗TOP榜</div>
         <div style="background:rgba(255,149,0,.15);border-radius:8px;padding:8px 10px;margin-bottom:8px;display:flex;align-items:center;gap:8px;">
           <span style="font-size:20px;">🕳️</span>
@@ -3511,7 +3507,7 @@ function renderFinanceReport(year){
       </div>
 
       <!-- 🎯 主线任务完成度（保持不变） -->
-      <div style="background:linear-gradient(135deg,#FFD70022,#FFA50022);border-radius:12px;padding:12px;border:1px solid #FFD70033;">
+      <div style="background:#FFF9EA;border-radius:12px;padding:12px;border:1px solid #F4E3B8;border-left:3px solid #FF9500;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <div style="font-size:14px;font-weight:700;color:#B8860B;">🎯 主线任务完成度</div>
           <button class="edit-btn" style="font-size:12px;color:#B8860B;" onclick="openYearPlanEditor(${year-1})">${hasPlan?'攻略规划':'攻略规划'}</button>
@@ -5407,6 +5403,7 @@ function renderStudy(c){
     state.studyCalYear = p[0]; state.studyCalMonth = p[1]; state.studyCalDay = p[2];
   }
 
+  ensureUpcomingPlanTasks();
   const tasks = DB.study.tasks[state.currentStudyDate]||[];
   const week = getWeekDates();
 
@@ -5697,7 +5694,7 @@ function taskHtml(t){
       </div>
         <div class="task-text ${t.done?'done':''}" style="flex:1;">
           ${t.text}
-          <div class="task-meta">${t.time}</div>
+          <div class="task-meta">${t.time}${t.source==='plan'?' · 长计划':t.source==='home'?' · 主页':''}</div>
         </div>
         <button class="cmp-pair-edit" style="flex-shrink:0;width:28px;height:28px;font-size:14px;" onclick="editTask('${t.id}')">✏</button>
         <button class="cmp-pair-edit" style="flex-shrink:0;width:28px;height:28px;font-size:14px;background:#FFEBEE;color:var(--red);margin-left:4px;" onclick="deleteTask('${t.id}')">🗑</button>
@@ -5730,7 +5727,7 @@ function bigGoalHtml(g, date){
         </div>
         <div style="flex:1;min-width:0;">
           <div style="font-size:15px;font-weight:600;color:${checkedToday?'var(--label-3)':'var(--label-1)'};text-decoration:${checkedToday?'line-through':'none'};">🎯 ${g.title}</div>
-          <div style="font-size:12px;color:var(--purple);margin-top:2px;">大目标 · ${pct}% · 截止 ${g.deadline||'未设置'}</div>
+          <div style="font-size:12px;color:var(--purple);margin-top:2px;">大目标 · ${pct}% · 截止 ${g.deadline||'未设置'}${g.schedule?' · 每日同步':''}</div>
         </div>
         <button class="cmp-pair-edit" style="flex-shrink:0;width:28px;height:28px;font-size:14px;" onclick="editBigGoal('${g.id}')">✏</button>
         <button class="cmp-pair-edit" style="flex-shrink:0;width:28px;height:28px;font-size:14px;background:#FFEBEE;color:var(--red);margin-left:4px;" onclick="deleteBigGoal('${g.id}')">🗑</button>
@@ -6114,12 +6111,15 @@ function delBookInspiration(id, idx){
   toast('已删除');
 }
 
-// ===== 灵感时间线（跨书汇总）=====
+// ===== 灵感随笔（纯随笔 + 读书笔记，v3.5.0 解除书籍强绑定）=====
 function getAllInspirations(){
   const all = [];
+  (DB.study.freeInspirations||[]).forEach(i=>{
+    all.push({id:i.id||'', text:i.text, date:i.date, bookId:null, bookTitle:'', kind:'free'});
+  });
   (DB.study.bookshelf||[]).forEach(b=>{
     (b.inspirations||[]).forEach(i=>{
-      all.push({text:i.text, date:i.date, bookId:b.id, bookTitle:b.title, bookColor:b.color||'#5AC8FA'});
+      all.push({id:i.id||'', text:i.text, date:i.date, bookId:b.id, bookTitle:b.title, bookColor:b.color||'#5AC8FA', kind:'book'});
     });
   });
   // 按日期倒序（YYYY-MM-DD 可直接字符串比较，非标准格式排到最后）
@@ -6132,31 +6132,112 @@ function getAllInspirations(){
   return all;
 }
 
-function getInspirationBookCount(){
+function getFreeInspirationCount(){ return (DB.study.freeInspirations||[]).length; }
+function getBookInspirationCount(){
   const books = new Set();
-  (DB.study.bookshelf||[]).forEach(b=>{
-    if((b.inspirations||[]).length>0) books.add(b.id);
-  });
+  (DB.study.bookshelf||[]).forEach(b=>{ if((b.inspirations||[]).length>0) books.add(b.id); });
   return books.size;
+}
+
+// 独立「＋ 随笔」快捷入口：不选书目可直接记录，书籍关联为可选标签
+let quickInspBookId = '';
+function openQuickInspiration(){
+  haptic();
+  quickInspBookId = '';
+  const books = DB.study.bookshelf||[];
+  openSheet(`
+    <div class="sheet-title">💡 记一条随笔</div>
+    <div class="sheet-field">
+      <div class="sheet-label">突然想到的任何事</div>
+      <textarea class="sheet-input" id="quickInspText" rows="4" placeholder="不用选书，想到就记下来…"></textarea>
+    </div>
+    <div class="sheet-field">
+      <div class="sheet-label">关联书目（可选）</div>
+      <div class="cat-select" id="quickInspBooks">
+        <div class="cat-opt selected" id="qib_none" onclick="pickQuickInspBook('')">不关联书目</div>
+        ${books.map(b=>`<div class="cat-opt" id="qib_${b.id}" onclick="pickQuickInspBook('${b.id}')">📖 ${b.title}</div>`).join('')}
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button class="sheet-btn sheet-btn-secondary" onclick="closeSheet()">取消</button>
+      <button class="sheet-btn sheet-btn-primary" onclick="saveQuickInspiration()">保存随笔</button>
+    </div>
+  `);
+}
+
+function pickQuickInspBook(id){
+  quickInspBookId = id || '';
+  document.querySelectorAll('#quickInspBooks .cat-opt').forEach(e=>e.classList.remove('selected'));
+  const el = document.getElementById(quickInspBookId ? 'qib_'+quickInspBookId : 'qib_none');
+  if(el) el.classList.add('selected');
+}
+
+function saveQuickInspiration(){
+  const text = (document.getElementById('quickInspText')?.value||'').trim();
+  if(!text){ toast('写点什么再保存吧'); return; }
+  haptic();
+  if(quickInspBookId){
+    const b = (DB.study.bookshelf||[]).find(x=>x.id===quickInspBookId);
+    if(b){
+      if(!Array.isArray(b.inspirations)) b.inspirations = [];
+      b.inspirations.push({id:'bi'+Date.now(), text, date:todayStr()});
+      b.lastActive = Date.now();
+    }
+  } else {
+    if(!Array.isArray(DB.study.freeInspirations)) DB.study.freeInspirations = [];
+    DB.study.freeInspirations.push({id:'fi'+Date.now()+Math.random().toString(36).slice(2,5), text, date:todayStr()});
+  }
+  quickInspBookId = '';
+  saveDB(); closeSheet();
+  if(document.getElementById('content')) renderHome(document.getElementById('content'));
+  toast('随笔已记录');
+}
+
+function delFreeInspiration(id){
+  haptic();
+  if(!Array.isArray(DB.study.freeInspirations)) return;
+  DB.study.freeInspirations = DB.study.freeInspirations.filter(x=>x.id!==id);
+  saveDB();
+  openInspirationTimeline();
+  toast('已删除');
+}
+
+function addTimelineFreeInsp(){
+  const text = (document.getElementById('tlInspInput')?.value||'').trim();
+  if(!text){ toast('写点什么再保存吧'); return; }
+  haptic();
+  if(!Array.isArray(DB.study.freeInspirations)) DB.study.freeInspirations = [];
+  DB.study.freeInspirations.push({id:'fi'+Date.now()+Math.random().toString(36).slice(2,5), text, date:todayStr()});
+  saveDB();
+  openInspirationTimeline();
+  toast('随笔已记录');
 }
 
 function openInspirationTimeline(){
   haptic();
   const all = getAllInspirations();
+  const freeCnt = getFreeInspirationCount();
+  const bookCnt = all.length - freeCnt;
   openSheet(`
     <div class="sheet-title">💡 灵感随笔 · 时间线</div>
-    <div style="font-size:13px;color:var(--label-3);margin-bottom:8px;">共 ${all.length} 条 · 涉及 ${getInspirationBookCount()} 本书</div>
-    <div style="max-height:400px;overflow-y:auto;">
-      ${all.length===0 ? '<div style="text-align:center;padding:24px;color:var(--label-3);font-size:14px;">还没有灵感<br>去书架里为某本书添加第一条吧</div>' :
+    <div style="font-size:12px;color:var(--label-3);margin-bottom:10px;">共 ${all.length} 条 · ${freeCnt} 条纯随笔 · ${bookCnt} 条读书笔记</div>
+    <div style="display:flex;gap:6px;margin-bottom:12px;">
+      <input class="sheet-input" id="tlInspInput" placeholder="随手记一条…" style="flex:1;min-width:0;" onkeydown="if(event.key==='Enter'){addTimelineFreeInsp();}">
+      <button class="sheet-btn sheet-btn-primary" style="width:auto;padding:0 12px;flex-shrink:0;" onclick="addTimelineFreeInsp()">＋ 随笔</button>
+    </div>
+    <div style="max-height:380px;overflow-y:auto;">
+      ${all.length===0 ? '<div style="text-align:center;padding:24px;color:var(--label-3);font-size:14px;">还没有随笔<br>上面直接写一条吧</div>' :
         all.map(i=>`
-          <div style="padding:10px 0;border-bottom:.5px solid var(--separator);">
+          <div style="padding:10px 0;border-bottom:.5px solid var(--separator);position:relative;">
             <div style="font-size:11px;color:var(--label-3);margin-bottom:4px;">${fmtInspDate(i.date)}</div>
-            <div style="font-size:14px;color:var(--label-1);line-height:1.5;">${i.text}</div>
-            <div style="margin-top:6px;">
+            <div style="font-size:14px;color:var(--label-1);line-height:1.5;padding-right:28px;">${i.text}</div>
+            <div style="margin-top:6px;display:flex;align-items:center;gap:6px;">
+              ${i.kind==='book' ? `
               <span style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--blue);background:var(--bg);padding:3px 8px;border-radius:6px;cursor:pointer;" onclick="closeSheet();setTimeout(()=>{switchModule('study');setTimeout(()=>openBookInspirations('${i.bookId}'),200)},100)">
                 📖 ${i.bookTitle}
-              </span>
+              </span>` : '<span style="display:inline-flex;font-size:11px;color:#8E6BB8;background:#F4EEFF;padding:3px 8px;border-radius:6px;">✏️ 纯随笔</span>'}
             </div>
+            ${i.kind==='free' ? `<button class="cmp-pair-edit" style="position:absolute;top:10px;right:0;width:24px;height:24px;font-size:12px;background:#FFEBEE;color:var(--red);" onclick="delFreeInspiration('${i.id}')">🗑</button>` : ''}
           </div>
         `).join('')
       }
@@ -6165,6 +6246,419 @@ function openInspirationTimeline(){
       <button class="sheet-btn sheet-btn-secondary" onclick="closeSheet()">关闭</button>
     </div>
   `);
+}
+
+// ===== v3.5.0 年度计划 · 年度目标编辑 =====
+function dateAddDays(ds, n){
+  const [y,m,d] = String(ds).split('-').map(Number);
+  const dt = new Date(y, m-1, d + n);
+  return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+}
+function dayOfWeekIdx(ds){
+  const [y,m,d] = String(ds).split('-').map(Number);
+  return new Date(y, m-1, d).getDay();
+}
+function getYearlyGoals(year){
+  const list = Array.isArray(DB.yearlyGoals?.[String(year)]) ? DB.yearlyGoals[String(year)] : [];
+  return list.slice().sort((a,b)=>(a.order||0)-(b.order||0));
+}
+function setYearlyGoals(year, list){
+  if(!DB.yearlyGoals) DB.yearlyGoals = {};
+  DB.yearlyGoals[String(year)] = list.map((x,i)=>Object.assign({},x,{order:i}));
+  saveDB();
+}
+function toggleYearlyGoal(id){
+  const y = new Date().getFullYear();
+  const list = getYearlyGoals(y);
+  const g = list.find(x=>x.id===id);
+  if(!g) return;
+  haptic();
+  g.done = !g.done;
+  setYearlyGoals(y, list);
+  if(document.getElementById('content')) renderHome(document.getElementById('content'));
+}
+function moveYearlyGoal(id, dir){
+  const y = new Date().getFullYear();
+  const list = getYearlyGoals(y);
+  const i = list.findIndex(x=>x.id===id), j = i+dir;
+  if(i<0 || j<0 || j>=list.length) return;
+  const [it] = list.splice(i,1); list.splice(j,0,it);
+  setYearlyGoals(y, list);
+  openYearlyGoalsEditor();
+}
+function delYearlyGoal(id){
+  if(!confirm('删除这条年度目标？')) return;
+  const y = new Date().getFullYear();
+  setYearlyGoals(y, getYearlyGoals(y).filter(x=>x.id!==id));
+  openYearlyGoalsEditor();
+}
+function addYearlyGoal(){
+  const text = (document.getElementById('yearGoalInput')?.value||'').trim();
+  if(!text){ toast('写下今年想做到的事情'); return; }
+  const y = new Date().getFullYear();
+  const list = getYearlyGoals(y);
+  list.push({id:'yg'+Date.now()+Math.random().toString(36).slice(2,5), text, done:false, order:list.length, createdAt:Date.now()});
+  setYearlyGoals(y, list);
+  openYearlyGoalsEditor();
+  toast('已添加');
+}
+function editYearlyGoal(id){
+  state.editingYearGoalId = id;
+  openYearlyGoalsEditor();
+}
+function saveYearlyGoalEdit(id){
+  const text = (document.getElementById('yearGoalEditInput')?.value||'').trim();
+  if(!text){ toast('内容不能为空'); return; }
+  const y = new Date().getFullYear();
+  const list = getYearlyGoals(y);
+  const g = list.find(x=>x.id===id);
+  if(g) g.text = text;
+  state.editingYearGoalId = '';
+  setYearlyGoals(y, list);
+  openYearlyGoalsEditor();
+}
+function openYearlyGoalsEditor(){
+  haptic();
+  const y = new Date().getFullYear();
+  const goals = getYearlyGoals(y);
+  const editing = state.editingYearGoalId || '';
+  openSheet(`
+    <div class="sheet-title">✏️ ${y} 年想做到的事情</div>
+    <div style="font-size:12px;color:var(--label-3);margin-bottom:10px;">可新增、编辑、排序、勾选完成，主页「年度计划」实时同步</div>
+    <div style="max-height:330px;overflow-y:auto;margin-bottom:10px;">
+      ${goals.length ? goals.map((g,idx)=>`
+        <div style="display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:.5px solid var(--separator);">
+          <div class="task-circle ${g.done?'done':''}" style="width:22px;height:22px;flex-shrink:0;border-color:#FF9500;background:${g.done?'#FF9500':'transparent'};" onclick="toggleYearlyGoal('${g.id}')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          ${editing===g.id ? `
+            <input class="sheet-input" id="yearGoalEditInput" value="${g.text}" style="flex:1;min-width:0;height:32px;font-size:13px;" onkeydown="if(event.key==='Enter'){saveYearlyGoalEdit('${g.id}');}">
+            <button class="cmp-pair-edit" style="width:24px;height:24px;font-size:12px;background:#E8F5E9;color:var(--green);" onclick="saveYearlyGoalEdit('${g.id}')">✓</button>
+          ` : `
+            <div style="flex:1;min-width:0;font-size:14px;color:${g.done?'var(--label-3)':'var(--label)'};text-decoration:${g.done?'line-through':'none'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" onclick="editYearlyGoal('${g.id}')">${g.text}</div>
+            <button class="cmp-pair-edit" style="width:24px;height:24px;font-size:11px;" onclick="moveYearlyGoal('${g.id}',-1)" ${idx===0?'disabled':''}>↑</button>
+            <button class="cmp-pair-edit" style="width:24px;height:24px;font-size:11px;" onclick="moveYearlyGoal('${g.id}',1)" ${idx===goals.length-1?'disabled':''}>↓</button>
+            <button class="cmp-pair-edit" style="width:24px;height:24px;font-size:11px;background:#FFEBEE;color:var(--red);" onclick="delYearlyGoal('${g.id}')">🗑</button>
+          `}
+        </div>`).join('') : '<div style="text-align:center;padding:18px;color:var(--label-3);font-size:13px;">还没有年度目标，下面添加第一条</div>'}
+    </div>
+    <div style="display:flex;gap:6px;">
+      <input class="sheet-input" id="yearGoalInput" placeholder="如：读完 24 本书 / 通过 PETS 5" style="flex:1;min-width:0;" onkeydown="if(event.key==='Enter'){addYearlyGoal();}">
+      <button class="sheet-btn sheet-btn-primary" style="width:auto;padding:0 14px;flex-shrink:0;" onclick="addYearlyGoal()">＋ 添加</button>
+    </div>
+    <div class="sheet-actions"><button class="sheet-btn sheet-btn-primary" onclick="state.editingYearGoalId='';closeSheet();if(document.getElementById('content'))renderHome(document.getElementById('content'));">完成</button></div>
+  `);
+}
+
+// ===== v3.5.0 首页今日待办：勾选 / 排序 / 新增 / 跳过 / 顺延 =====
+function toggleHomeTask(ds, id){
+  const tasks = DB.study.tasks[ds]||[];
+  const t = tasks.find(x=>x.id===id);
+  if(!t) return;
+  haptic(true);
+  t.done = !t.done;
+  if(t.sourceId) syncPlanRuleProgress(t, ds);
+  else emitTasks();
+  saveDB();
+  if(document.getElementById('content')) renderHome(document.getElementById('content'));
+}
+function moveHomeTask(ds, id, dir){
+  const tasks = DB.study.tasks[ds]||[];
+  const i = tasks.findIndex(x=>x.id===id), j = i+dir;
+  if(i<0 || j<0 || j>=tasks.length) return;
+  const [t] = tasks.splice(i,1); tasks.splice(j,0,t);
+  saveDB();
+  if(document.getElementById('content')) renderHome(document.getElementById('content'));
+}
+function addHomeTask(){
+  haptic();
+  openSheet(`
+    <div class="sheet-title">＋ 添加今日待办</div>
+    <div class="sheet-field">
+      <div class="sheet-label">任务内容</div>
+      <input class="sheet-input" id="homeTaskInput" placeholder="如：背 30 个单词" onkeydown="if(event.key==='Enter'){saveHomeTask();}">
+    </div>
+    <div class="sheet-field">
+      <div class="sheet-label">分类</div>
+      <div class="cat-select" id="homeTaskCat">
+        ${(DB.study.taskCats||['英语','阅读','运动','技能','其他']).map((c,i)=>`<div class="cat-opt ${i===0?'selected':''}" onclick="document.querySelectorAll('#homeTaskCat .cat-opt').forEach(e=>e.classList.remove('selected'));this.classList.add('selected');">${c}</div>`).join('')}
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button class="sheet-btn sheet-btn-secondary" onclick="closeSheet()">取消</button>
+      <button class="sheet-btn sheet-btn-primary" onclick="saveHomeTask()">添加</button>
+    </div>
+  `);
+}
+function saveHomeTask(){
+  const text = (document.getElementById('homeTaskInput')?.value||'').trim();
+  if(!text){ toast('请输入任务内容'); return; }
+  const cat = document.querySelector('#homeTaskCat .cat-opt.selected')?.textContent || '其他';
+  const ds = todayStr();
+  if(!DB.study.tasks[ds]) DB.study.tasks[ds] = [];
+  DB.study.tasks[ds].push({id:'t'+Date.now()+Math.random().toString(36).slice(2,6), text, done:false, time:cat, source:'home'});
+  saveDB(); closeSheet();
+  if(document.getElementById('content')) renderHome(document.getElementById('content'));
+  toast('已添加到今日待办');
+}
+function skipHomePlanTask(ds, id){
+  const tasks = DB.study.tasks[ds]||[];
+  const t = tasks.find(x=>x.id===id);
+  if(!t || !t.sourceId) return;
+  haptic();
+  const g = (DB.study.bigGoals||[]).find(x=>x.id===t.sourceId);
+  if(g && !g.skippedDates.includes(ds)) g.skippedDates.push(ds);
+  DB.study.tasks[ds] = tasks.filter(x=>x.id!==id);
+  if(!DB.study.tasks[ds].length) delete DB.study.tasks[ds];
+  saveDB();
+  if(document.getElementById('content')) renderHome(document.getElementById('content'));
+  toast('已跳过当天');
+}
+function deferHomePlanTask(ds, id){
+  const nd = dateAddDays(ds, 1);
+  const tasks = DB.study.tasks[ds]||[];
+  const i = tasks.findIndex(x=>x.id===id);
+  if(i<0) return;
+  haptic();
+  const [t] = tasks.splice(i,1);
+  const next = DB.study.tasks[nd] || (DB.study.tasks[nd]=[]);
+  const dup = next.some(x=>x.sourceId===t.sourceId && x.sourceDate===nd);
+  if(!dup){ t.sourceDate = nd; next.push(t); }
+  if(!tasks.length) delete DB.study.tasks[ds];
+  const g = (DB.study.bigGoals||[]).find(x=>x.id===t.sourceId);
+  if(g) g.deferMap[ds] = nd;
+  saveDB();
+  if(document.getElementById('content')) renderHome(document.getElementById('content'));
+  toast(dup ? '次日已有同计划任务，已将今日跳过' : '已顺延到明天');
+}
+
+// ===== v3.5.0 长计划（学习模块 bigGoals）按规则生成每日待办 =====
+function getActivePlanRules(){
+  return (DB.study.bigGoals||[]).filter(g=>g.active!==false && g.schedule && g.schedule.type && g.schedule.type!=='none');
+}
+function ruleHitsDate(g, ds){
+  const sc = g.schedule;
+  if(!sc || sc.type==='none') return false;
+  if(g.startDate && ds < g.startDate) return false;
+  if(g.endDate && ds > g.endDate) return false;
+  if((g.skippedDates||[]).includes(ds)) return false;
+  if(sc.type === 'weekdays'){
+    return (sc.daysOfWeek||[]).includes(dayOfWeekIdx(ds));
+  }
+  if(sc.type === 'everyNDays'){
+    const n = Math.max(1, parseInt(sc.interval)||1);
+    const base = g.startDate || todayStr();
+    const diff = Math.round((Date.parse(ds+'T00:00:00Z') - Date.parse(base+'T00:00:00Z'))/86400000);
+    return diff >= 0 && diff % n === 0;
+  }
+  if(sc.type === 'weeklyTimes'){
+    const k = Math.max(1, Math.min(7, parseInt(sc.timesPerWeek)||3));
+    const monday = dateAddDays(ds, -((dayOfWeekIdx(ds)+6)%7));
+    const slots = [];
+    for(let i=0;i<7;i++){
+      const d = dateAddDays(monday, i);
+      if(g.startDate && d < g.startDate) continue;
+      if(g.endDate && d > g.endDate) continue;
+      if((g.skippedDates||[]).includes(d)) continue;
+      slots.push(d);
+      if(slots.length >= k) break;
+    }
+    return slots.includes(ds);
+  }
+  return false;
+}
+function isPlanTaskPresent(g, ds){
+  return (DB.study.tasks[ds]||[]).some(t=>t.sourceId===g.id && t.sourceDate===ds);
+}
+function ensureDailyTasksForDate(ds){
+  getActivePlanRules().forEach(g=>{
+    if(!ruleHitsDate(g,ds)) return;
+    if((g.generatedDates||[]).includes(ds) || isPlanTaskPresent(g,ds)) return;
+    if(!DB.study.tasks[ds]) DB.study.tasks[ds] = [];
+    DB.study.tasks[ds].push({
+      id:'t'+Date.now()+Math.random().toString(36).slice(2,6),
+      text: g.taskText || (g.title+' · 今日打卡'),
+      done:false,
+      time:g.cat||'英语',
+      source:'plan', sourceId:g.id, sourceTitle:g.title, sourceTag:'长计划', sourceDate:ds
+    });
+    if(!Array.isArray(g.generatedDates)) g.generatedDates = [];
+    g.generatedDates.push(ds);
+  });
+}
+function ensureUpcomingPlanTasks(){
+  const base = todayStr();
+  for(let i=0;i<=7;i++) ensureDailyTasksForDate(dateAddDays(base,i));
+}
+function syncPlanRuleProgress(task, ds){
+  const g = (DB.study.bigGoals||[]).find(x=>x.id===task.sourceId);
+  if(!g) return;
+  if(!Array.isArray(g.completedDates)) g.completedDates = [];
+  const i = g.completedDates.indexOf(ds);
+  if(task.done && i<0) g.completedDates.push(ds);
+  if(!task.done && i>=0) g.completedDates.splice(i,1);
+  g.checkDates = g.completedDates.slice();
+  const planned = (g.generatedDates||[]).filter(d=>!(g.skippedDates||[]).includes(d)).length;
+  g.progress = planned>0 ? Math.min(100, Math.round(g.completedDates.length/planned*100)) : Math.min(100, g.completedDates.length*10);
+  // 关联年度目标：长计划 100% 时自动勾选
+  if(g.goalId){
+    const y = (g.deadline||'').slice(0,4) || String(new Date().getFullYear());
+    const list = getYearlyGoals(y);
+    const yg = list.find(x=>x.id===g.goalId);
+    if(yg){ yg.done = g.progress>=100; setYearlyGoals(y, list); }
+  }
+}
+function openPlanRuleEditor(id){
+  haptic();
+  const g = (DB.study.bigGoals||[]).find(x=>x.id===id);
+  if(!g) return;
+  const sc = g.schedule || {type:'none', daysOfWeek:[1,3,5], interval:2, timesPerWeek:3};
+  state.planRuleDraft = {
+    type: sc.type||'none',
+    daysOfWeek: Array.isArray(sc.daysOfWeek) ? sc.daysOfWeek.slice() : [1,3,5]
+  };
+  const dowNames = ['日','一','二','三','四','五','六'];
+  openSheet(`
+    <div class="sheet-title">⏱ 长计划每日规则</div>
+    <div style="font-size:12px;color:var(--label-3);margin-bottom:10px;">🎯 ${g.title}${g.deadline?' · 截止 '+g.deadline:''}</div>
+    <div class="sheet-field">
+      <div class="sheet-label">生成方式</div>
+      <div class="cat-select" id="planRuleType">
+        ${[['none','不生成'],['weekdays','每周指定几天'],['everyNDays','每隔 N 天'],['weeklyTimes','每周 X 次']].map(([k,label])=>`
+          <div class="cat-opt ${sc.type===k?'selected':''}" id="prt_${k}" onclick="pickPlanRuleType('${k}')">${label}</div>`).join('')}
+      </div>
+    </div>
+    <div id="planRuleDetail">
+      <div class="sheet-field" id="prWeekdays" style="display:${sc.type==='weekdays'?'':'none'};">
+        <div class="sheet-label">每周哪几天</div>
+        <div class="cat-select" id="prDays">
+          ${dowNames.map((n,i)=>`<div class="cat-opt ${(state.planRuleDraft.daysOfWeek.includes(i))?'selected':''}" id="prd_${i}" onclick="togglePlanRuleDay(${i})">周${n}</div>`).join('')}
+        </div>
+      </div>
+      <div class="sheet-field" id="prInterval" style="display:${sc.type==='everyNDays'?'':'none'};">
+        <div class="sheet-label">每隔几天（N）</div>
+        <input class="sheet-input" id="prIntervalInput" type="number" min="1" max="30" value="${sc.interval||2}">
+      </div>
+      <div class="sheet-field" id="prTimes" style="display:${sc.type==='weeklyTimes'?'':'none'};">
+        <div class="sheet-label">每周几次（X）</div>
+        <input class="sheet-input" id="prTimesInput" type="number" min="1" max="7" value="${sc.timesPerWeek||3}">
+      </div>
+      <div class="sheet-field">
+        <div class="sheet-label">起始日期</div>
+        <input class="sheet-input" id="prStart" type="date" value="${g.startDate||todayStr()}">
+      </div>
+      <div class="sheet-field">
+        <div class="sheet-label">每日任务文案（留空用默认）</div>
+        <input class="sheet-input" id="prText" value="${g.taskText||''}" placeholder="${g.title} · 今日打卡">
+      </div>
+      <div class="sheet-field">
+        <div class="sheet-label">关联年度目标（可选，100% 自动勾选）</div>
+        <select class="sheet-input" id="prGoal">
+          <option value="">不关联</option>
+          ${getYearlyGoals((g.deadline||'').slice(0,4)||String(new Date().getFullYear())).map(yg=>`<option value="${yg.id}" ${g.goalId===yg.id?'selected':''}>${yg.text}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button class="sheet-btn sheet-btn-secondary" onclick="closeSheet()">取消</button>
+      <button class="sheet-btn sheet-btn-primary" onclick="savePlanRule('${id}')">保存并同步</button>
+    </div>
+  `);
+}
+function pickPlanRuleType(k){
+  state.planRuleDraft.type = k;
+  document.querySelectorAll('#planRuleType .cat-opt').forEach(e=>e.classList.remove('selected'));
+  document.getElementById('prt_'+k)?.classList.add('selected');
+  document.getElementById('prWeekdays').style.display = k==='weekdays'?'':'none';
+  document.getElementById('prInterval').style.display = k==='everyNDays'?'':'none';
+  document.getElementById('prTimes').style.display = k==='weeklyTimes'?'':'none';
+  document.getElementById('planRuleDetail').style.display = k==='none'?'none':'';
+}
+function togglePlanRuleDay(i){
+  const arr = state.planRuleDraft.daysOfWeek;
+  const idx = arr.indexOf(i);
+  if(idx>=0) arr.splice(idx,1); else arr.push(i);
+  document.getElementById('prd_'+i)?.classList.toggle('selected', idx<0);
+}
+function savePlanRule(id){
+  const g = (DB.study.bigGoals||[]).find(x=>x.id===id);
+  if(!g) return;
+  const k = state.planRuleDraft.type || 'none';
+  g.schedule = k==='none' ? null : {
+    type:k,
+    daysOfWeek: state.planRuleDraft.daysOfWeek.slice(),
+    interval: parseInt(document.getElementById('prIntervalInput')?.value)||2,
+    timesPerWeek: parseInt(document.getElementById('prTimesInput')?.value)||3
+  };
+  g.startDate = document.getElementById('prStart')?.value || todayStr();
+  g.taskText = (document.getElementById('prText')?.value||'').trim();
+  g.goalId = document.getElementById('prGoal')?.value || '';
+  if(k!=='none') { g.active = true; ensureUpcomingPlanTasks(); }
+  saveDB(); closeSheet();
+  const c = document.getElementById('content');
+  if(c) renderHome(c);
+  toast(k==='none' ? '已停止每日生成' : '规则已保存，已同步到总览待办');
+}
+
+// ===== 首页「年度计划」卡片（替代原独立「今日待办」卡片） =====
+function renderYearPlanCard(){
+  const y = new Date().getFullYear();
+  const goals = getYearlyGoals(y);
+  const rules = getActivePlanRules();
+  ensureUpcomingPlanTasks();
+  const ds = todayStr();
+  const tasks = DB.study.tasks[ds]||[];
+  const collapsed = !!state.yearlyGoalsCollapsed;
+  const tick = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return `
+    <div class="tint-card tint-orange">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <div style="font-size:15px;font-weight:700;color:#8A5200;">📅 年度计划</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="edit-btn" style="font-size:16px;color:#B26A00;" onclick="openYearlyGoalsEditor()" title="编辑今年想完成的事">✏️</button>
+          <button class="edit-btn" style="color:#B26A00;" onclick="state.yearlyGoalsCollapsed=!state.yearlyGoalsCollapsed;renderHome(document.getElementById('content'))">${collapsed?'展开':'收折'}</button>
+        </div>
+      </div>
+      ${!collapsed ? `
+        <div style="font-size:11px;color:var(--label-3);margin-bottom:4px;">${y} 年想做到的事情（${goals.filter(g=>g.done).length}/${goals.length}）</div>
+        ${goals.length ? goals.map(g=>`
+          <div style="display:flex;align-items:center;gap:6px;padding:4px 0;">
+            <div class="task-circle ${g.done?'done':''}" style="width:20px;height:20px;flex-shrink:0;border-color:#FF9500;background:${g.done?'#FF9500':'transparent'};" onclick="toggleYearlyGoal('${g.id}')">${tick}</div>
+            <span style="flex:1;min-width:0;font-size:13px;color:${g.done?'var(--label-3)':'var(--label)'};text-decoration:${g.done?'line-through':'none'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${g.text}</span>
+            <span style="font-size:10px;color:var(--label-3);">#${(g.order||0)+1}</span>
+          </div>`).join('') : '<div style="font-size:12px;color:var(--label-3);padding:2px 0;">点右上角 ✏️ 写下今年想完成的事</div>'}
+      ` : ''}
+      ${rules.length ? `
+        <div style="margin-top:8px;padding-top:7px;border-top:.5px solid #F0DFC4;">
+          <div style="font-size:11px;color:var(--label-3);margin-bottom:3px;">🎯 长计划同步（来自学习模块）</div>
+          ${rules.map(g=>`<div style="display:flex;align-items:center;gap:6px;padding:3px 0;font-size:13px;">
+            <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8A5200;font-weight:600;">${g.title}</span>
+            <span style="font-size:11px;color:#B26A00;font-weight:600;">${g.progress||0}%</span>
+            <span style="font-size:10px;color:var(--label-3);flex-shrink:0;">${g.deadline||''}</span>
+          </div>`).join('')}
+        </div>` : ''}
+      <div style="margin-top:8px;padding-top:7px;border-top:.5px solid #F0DFC4;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+          <span style="font-size:13px;font-weight:600;color:#7A4A00;">今日待办 (${tasks.length})</span>
+          <button class="edit-btn" style="color:#B26A00;font-size:12px;" onclick="addHomeTask()">＋ 添加</button>
+        </div>
+        ${tasks.length ? tasks.map((t,idx)=>`
+          <div style="display:flex;align-items:center;gap:5px;padding:5px 0;border-top:.5px solid rgba(178,106,0,.12);">
+            <div class="task-circle ${t.done?'done':''}" style="width:20px;height:20px;flex-shrink:0;border-color:#FF9500;background:${t.done?'#FF9500':'transparent'};" onclick="toggleHomeTask('${ds}','${t.id}')">${tick}</div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:13px;color:${t.done?'var(--label-3)':'var(--label)'};text-decoration:${t.done?'line-through':'none'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.text}</div>
+              <div style="margin-top:3px;">
+                <span style="display:inline-block;font-size:10px;color:${t.source==='plan'?'#8A5200':t.source==='home'?'#3A6EA5':'var(--label-3)'};background:rgba(255,255,255,.75);padding:1px 6px;border-radius:5px;">${t.source==='plan'?'长计划':t.source==='home'?'主页':'学习'}</span>
+              </div>
+            </div>
+            <button class="cmp-pair-edit" style="width:20px;height:22px;font-size:10px;flex-shrink:0;" onclick="moveHomeTask('${ds}','${t.id}',-1)" ${idx===0?'disabled':''}>↑</button>
+            <button class="cmp-pair-edit" style="width:20px;height:22px;font-size:10px;flex-shrink:0;" onclick="moveHomeTask('${ds}','${t.id}',1)" ${idx===tasks.length-1?'disabled':''}>↓</button>
+            ${t.source==='plan' ? `
+              <button class="cmp-pair-edit" style="width:20px;height:22px;font-size:10px;flex-shrink:0;" onclick="deferHomePlanTask('${ds}','${t.id}')" title="顺延到明天">⏭</button>
+              <button class="cmp-pair-edit" style="width:20px;height:22px;font-size:10px;flex-shrink:0;background:#FFEBEE;color:var(--red);" onclick="skipHomePlanTask('${ds}','${t.id}')" title="跳过今天">✕</button>` : ''}
+          </div>`).join('') : '<div style="font-size:12px;color:var(--label-3);padding:3px 0;">今日待办已清空 🎉</div>'}
+      </div>
+    </div>`;
 }
 
 function getWeekDates(){
@@ -6409,6 +6903,7 @@ function toggleTask(id){
   const t = tasks.find(x=>x.id===id);
   if(!t) return;
   t.done = !t.done;
+  if(t.sourceId) syncPlanRuleProgress(t, state.currentStudyDate);
   if(t.done){
     strongHaptic();
 
@@ -6647,6 +7142,9 @@ function editBigGoal(id){
         <div class="cat-opt ${g.done?'selected':''}" onclick="this.parentElement.querySelectorAll('.cat-opt').forEach(o=>o.classList.remove('selected'));this.classList.add('selected');document.getElementById('ebgDone').value='1';">已完成</div>
       </div>
       <input type="hidden" id="ebgDone" value="${g.done?'1':'0'}">
+    </div>
+    <div style="margin-bottom:8px;">
+      <button class="sheet-btn sheet-btn-secondary" style="width:100%;color:#B26A00;font-weight:600;" onclick="saveBigGoal('${g.id}');setTimeout(()=>openPlanRuleEditor('${g.id}'),120)">⏱ 设置每日任务规则（同步到总览待办）${g.schedule?' · 已启用':''}</button>
     </div>
     <div class="sheet-actions">
       <button class="sheet-btn sheet-btn-secondary" onclick="closeSheet()">取消</button>
@@ -7723,6 +8221,22 @@ document.getElementById('fabCheckin').onclick=()=>{
   }
   updateFabCheckinBtn();
 };
+
+// ===== 底部栏：情报管理轻量面板（无超期红点） =====
+document.getElementById('fabIntel').onclick=()=>{ haptic(); openIntelSheet(); };
+function openIntelSheet(){
+  openSheet(`
+    <div class="sheet-title">💾 情报管理</div>
+    <div style="font-size:12px;color:var(--label-3);margin-bottom:12px;line-height:1.55;">数据只存在这台设备的浏览器里，换手机或清缓存前，先导出一份放着。</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+      <button class="sheet-btn sheet-btn-secondary" style="justify-content:flex-start;padding:0 14px;gap:8px;" onclick="exportData()">📤 导出数据</button>
+      <button class="sheet-btn sheet-btn-secondary" style="justify-content:flex-start;padding:0 14px;gap:8px;" onclick="closeSheet();setTimeout(()=>document.getElementById('importFileInput').click(),120)">📥 导入数据</button>
+      <button class="sheet-btn sheet-btn-secondary" style="justify-content:flex-start;padding:0 14px;gap:8px;" onclick="checkUpdateTap()">🔄 检查更新</button>
+    </div>
+    <div style="font-size:11px;color:var(--label-3);">${lastExportLabel()} · v${APP_VERSION}</div>
+    <div class="sheet-actions"><button class="sheet-btn sheet-btn-primary" onclick="closeSheet()">完成</button></div>
+  `);
+}
 
 // ===== 内容滚动监听 =====
 document.getElementById('content').addEventListener('scroll',function(){
