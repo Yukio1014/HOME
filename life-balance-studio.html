@@ -113,34 +113,31 @@ input,textarea{font-family:inherit;}
 .content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding:0 16px 110px;}
 .content::-webkit-scrollbar{width:0;}
 
-/* ===== 底部紧凑三按钮栏（零 blur，GPU 合成友好） ===== */
-.fab-bar{
-  position:absolute;left:0;right:0;bottom:0;
-  padding:8px 16px calc(8px + var(--safe-bottom));
-  background:rgba(255,255,255,.94);
-  border-top:.5px solid var(--separator);
-  display:flex;gap:8px;z-index:20;
-  transform:translateY(0);transition:transform .25s ease;
+/* ===== 底部悬浮圆球导航（透明圆圈，点开才出现，零 blur） ===== */
+.fab-cluster{
+  position:absolute;right:16px;bottom:calc(18px + var(--safe-bottom));
+  display:flex;flex-direction:column;align-items:center;gap:10px;z-index:30;
+  transition:opacity .2s ease,transform .25s ease;
 }
-.fab-bar::before{
-  content:"";position:absolute;left:0;right:0;top:-1px;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(0,122,255,.10),transparent);
-  pointer-events:none;
+.fab-cluster.hidden{opacity:0;pointer-events:none;transform:translateY(14px) scale(.9);}
+.fab-actions{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  transform-origin:bottom center;
+  transition:transform .22s cubic-bezier(.32,.72,0,1),opacity .18s ease;
 }
-.fab-bar.hidden{transform:translateY(120%);}
-.fab-btn{
-  flex:1;height:44px;border-radius:12px;
-  font-size:13px;font-weight:600;letter-spacing:.1px;
-  display:flex;align-items:center;justify-content:center;gap:5px;
-  white-space:nowrap;border:.5px solid rgba(0,0,0,.04);
-  transition:transform .1s,opacity .15s;
+.fab-cluster:not(.open) .fab-actions{opacity:0;pointer-events:none;transform:scale(.7);}
+.fab-round,.fab-toggle{
+  width:44px;height:44px;border-radius:50%;padding:0;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(0,0,0,.07);
+  box-shadow:0 2px 10px rgba(0,0,0,.10);
+  color:#1C1C1E;line-height:1;
+  transition:transform .16s cubic-bezier(.32,.72,0,1),background .15s,opacity .15s;
 }
-.fab-btn:active{transform:scale(.96);}
-.fab-expense{background:#FFF6F5;color:#D84B3E;}
-.fab-checkin{background:#F1FBF4;color:#248A46;}
-.fab-checkin.timing{background:#FFEBEE;color:var(--red);animation:pulse 1.5s infinite;}
-.fab-intel{background:#F5F6FA;color:#3C3C43;}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.7;}}
+.fab-round{font-size:19px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;}
+.fab-toggle{font-size:20px;font-weight:700;color:#3C3C43;}
+.fab-round:active,.fab-toggle:active{transform:scale(.9);background:rgba(255,255,255,.94);}
 
 /* ===== 通用卡片：浅灰/白底微边框 ===== */
 .card{
@@ -908,12 +905,15 @@ input,textarea{font-family:inherit;}
     <!-- 内容区 -->
     <section class="content" id="content"></section>
 
-    <!-- 底部紧凑三按钮栏(仅首页) -->
-    <footer class="fab-bar" id="fabBar">
-      <button class="fab-btn fab-expense" id="fabExpense">🎁 奖励库</button>
-      <button class="fab-btn fab-checkin" id="fabCheckin">⏱ 学习计时</button>
-      <button class="fab-btn fab-intel" id="fabIntel">💾 情报管理</button>
-    </footer>
+    <!-- 底部悬浮圆球导航(仅首页)：点一下展开 导入 / 导出 / 刷新 -->
+    <div class="fab-cluster" id="fabCluster">
+      <div class="fab-actions" id="fabActions">
+        <button class="fab-round" id="fabImport" aria-label="导入数据">🪄</button>
+        <button class="fab-round" id="fabExport" aria-label="导出数据">🎞️</button>
+        <button class="fab-round" id="fabRefresh" aria-label="刷新">🔁</button>
+      </div>
+      <button class="fab-toggle" id="fabToggle" aria-label="数据与刷新">⋯</button>
+    </div>
   </main>
 </div>
 
@@ -1050,7 +1050,7 @@ const DB = {
 // ===== 数据持久化(localStorage) =====
 const STORAGE_KEY = 'life_balance_studio_v1';
 const DB_VERSION = 'v3_rebuild';
-const APP_VERSION = '3.5.0'; // App 版本号（用于自检测自刷新，与仓库根目录 version.json 保持一致）
+const APP_VERSION = '3.5.1'; // App 版本号（用于自检测自刷新，与仓库根目录 version.json 保持一致）
 
 // v3.5.0 新字段兜底：旧 localStorage / 旧备份导入后结构自动补齐
 function normalizeDB(){
@@ -1116,13 +1116,6 @@ function exportData(){
   URL.revokeObjectURL(url);
   markExported();
   toast('数据已导出，请保存到文件');
-}
-
-// 首页「检查更新」按钮
-function checkUpdateTap(){
-  haptic();
-  toast('🔄 正在检查更新…');
-  manualCheckUpdate();
 }
 
 function importData(input){
@@ -1709,9 +1702,10 @@ document.querySelectorAll('.nav-item').forEach(item=>{
 function switchModule(m){
   state.currentModule = m;
   document.querySelectorAll('.nav-item').forEach(i=>i.classList.toggle('active', i.dataset.module===m));
-  const titles = {home:'今日战况',study:'逆转王者',task:'任务委托',money:'FUCK YOU MONEY',finance:'经济战报'};
+  const titles = {home:'',study:'逆转王者',task:'任务委托',money:'FUCK YOU MONEY',finance:'经济战报'};
   document.getElementById('topbarTitle').textContent = titles[m];
-  document.getElementById('fabBar').classList.toggle('hidden', m!=='home');
+  document.getElementById('fabCluster').classList.toggle('hidden', m!=='home');
+  if(m!=='home' && typeof closeFabCluster==='function') closeFabCluster();
   const content = document.getElementById('content');
   content.innerHTML='';
   content.classList.remove('fade-in');
@@ -5844,7 +5838,6 @@ function startStudyTimer(){
       if(disp2) disp2.textContent = str;
     }
   }, 1000);
-  updateFabCheckinBtn();
 }
 
 function stopStudyTimer(){
@@ -5871,7 +5864,6 @@ function stopStudyTimer(){
   saveDB();
   if(state.currentModule==='home') renderHome(document.getElementById('content'));
   else renderStudy(document.getElementById('content'));
-  updateFabCheckinBtn();
 }
 
 // ===== 书架管理 =====
@@ -8108,12 +8100,6 @@ function filterSocial(val){
 
 // 粒子特效(用于待办完成)
 
-// ===== 底部操作栏:奖励库 =====
-document.getElementById('fabExpense').onclick=()=>{
-  haptic();
-  openRewardLibrary();
-};
-
 // 奖励库管理(首页入口)
 function openRewardLibrary(){
   const rewards = DB.study.rewards || [];
@@ -8200,43 +8186,42 @@ function deleteReward(id){
 
 let expenseCat='饮食吃喝';
 
-// ===== 底部操作栏:学习计时(直接控制) =====
-function updateFabCheckinBtn(){
-  const btn = document.getElementById('fabCheckin');
-  if(!btn) return;
-  if(DB.study.timerActive){
-    btn.textContent = '⏹ 停止计时';
-    btn.classList.add('timing');
-  } else {
-    btn.textContent = '⏱ 学习计时';
-    btn.classList.remove('timing');
-  }
+// ===== 底部悬浮圆球：导入 🪄 / 导出 🎞️ / 刷新 🔁（纯图标，无文字） =====
+function setFabOpen(open){
+  const c = document.getElementById('fabCluster');
+  if(!c) return;
+  c.classList.toggle('open', !!open);
+  document.getElementById('fabToggle').textContent = open ? '×' : '⋯';
 }
-document.getElementById('fabCheckin').onclick=()=>{
+function closeFabCluster(){ setFabOpen(false); }
+document.getElementById('fabToggle').onclick=(e)=>{
+  e.stopPropagation();
   haptic();
-  if(DB.study.timerActive){
-    stopStudyTimer();
-  } else {
-    startStudyTimer();
-  }
-  updateFabCheckinBtn();
+  setFabOpen(!document.getElementById('fabCluster').classList.contains('open'));
 };
-
-// ===== 底部栏：情报管理轻量面板（无超期红点） =====
-document.getElementById('fabIntel').onclick=()=>{ haptic(); openIntelSheet(); };
-function openIntelSheet(){
-  openSheet(`
-    <div class="sheet-title">💾 情报管理</div>
-    <div style="font-size:12px;color:var(--label-3);margin-bottom:12px;line-height:1.55;">数据只存在这台设备的浏览器里，换手机或清缓存前，先导出一份放着。</div>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
-      <button class="sheet-btn sheet-btn-secondary" style="justify-content:flex-start;padding:0 14px;gap:8px;" onclick="exportData()">📤 导出数据</button>
-      <button class="sheet-btn sheet-btn-secondary" style="justify-content:flex-start;padding:0 14px;gap:8px;" onclick="closeSheet();setTimeout(()=>document.getElementById('importFileInput').click(),120)">📥 导入数据</button>
-      <button class="sheet-btn sheet-btn-secondary" style="justify-content:flex-start;padding:0 14px;gap:8px;" onclick="checkUpdateTap()">🔄 检查更新</button>
-    </div>
-    <div style="font-size:11px;color:var(--label-3);">${lastExportLabel()} · v${APP_VERSION}</div>
-    <div class="sheet-actions"><button class="sheet-btn sheet-btn-primary" onclick="closeSheet()">完成</button></div>
-  `);
-}
+document.getElementById('fabImport').onclick=(e)=>{
+  e.stopPropagation();
+  haptic();
+  closeFabCluster();
+  document.getElementById('importFileInput').click();
+};
+document.getElementById('fabExport').onclick=(e)=>{
+  e.stopPropagation();
+  closeFabCluster();
+  exportData();
+};
+document.getElementById('fabRefresh').onclick=(e)=>{
+  e.stopPropagation();
+  haptic();
+  closeFabCluster();
+  toast('🔄 正在刷新…');
+  setTimeout(()=>{ location.href = location.pathname + '?_=' + Date.now(); }, 220);
+};
+// 点空白处收起
+document.addEventListener('click', (e)=>{
+  const c = document.getElementById('fabCluster');
+  if(c && c.classList.contains('open') && !c.contains(e.target)) closeFabCluster();
+}, true);
 
 // ===== 内容滚动监听 =====
 document.getElementById('content').addEventListener('scroll',function(){
