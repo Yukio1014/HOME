@@ -1121,6 +1121,24 @@ body{font-size:16px;letter-spacing:.05px;background:var(--bg);color:var(--label)
 .task-icon-btn{width:38px;height:38px;border-radius:12px;background:#FFFFFF;border:1px solid #E3E6EF;transition:background .15s,border-color .15s,transform .1s;}
 .task-icon-btn:hover{background:#F3F5FB;border-color:#D5DAE8;}
 .task-icon-btn:active{transform:scale(.94);}
+
+/* ---------- 封印宝箱：恢复紫金渐变（防止被上方 .card 白色覆盖） ---------- */
+.card.treasure-chest-card{
+  background:linear-gradient(135deg,#5E5CE6,#AF52DE);
+  border:none;
+  color:#fff;
+}
+.card.treasure-chest-card .card-title{
+  color:#fff;
+  text-transform:none;
+  letter-spacing:0;
+}
+.card.treasure-chest-card .edit-btn{
+  background:rgba(255,255,255,.18);
+  color:#fff;
+}
+.card.treasure-chest-card .edit-btn:hover{background:rgba(255,255,255,.26);}
+.card.treasure-chest-card .edit-btn:active{background:rgba(255,255,255,.32);}
 </style>
 </head>
 <body>
@@ -1315,7 +1333,7 @@ const DB = {
 // ===== 数据持久化(localStorage) =====
 const STORAGE_KEY = 'life_balance_studio_v1';
 const DB_VERSION = 'v3_rebuild';
-const APP_VERSION = '3.6.1'; // App 版本号（用于自检测自刷新，与仓库根目录 version.json 保持一致）
+const APP_VERSION = '3.6.2'; // App 版本号（用于自检测自刷新，与仓库根目录 version.json 保持一致）
 
 // v3.5.0 新字段兜底：旧 localStorage / 旧备份导入后结构自动补齐
 function normalizeDB(){
