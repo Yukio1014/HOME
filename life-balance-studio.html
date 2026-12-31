@@ -6,11 +6,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="LIFE BALANCE">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=351">
-<link rel="apple-touch-icon" sizes="120x120" href="icon-120.png?v=351">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=351">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=351">
-<link rel="manifest" href="manifest.json?v=351">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=360">
+<link rel="apple-touch-icon" sizes="120x120" href="icon-120.png?v=360">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=360">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=360">
+<link rel="manifest" href="manifest.json?v=360">
 <title>LIFE BALANCE STUDIO</title>
 <style>/* ===== Life Balance Studio · iOS 浅色原生风格 ===== */
 :root{
@@ -849,6 +849,276 @@ input,textarea{font-family:inherit;}
   transition:background .15s;
 }
 
+
+/* =====================================================================
+   v3.6.0 · 全局设计系统（轻度游戏化人生管理 · 统一视觉语言）
+   仅覆盖样式，不改数据结构与业务逻辑
+   ===================================================================== */
+:root{
+  --bg:#F2F3F8;
+  --card:#FFFFFF;
+  --card-2:#FAFBFE;
+  --separator:#E6E8F0;
+  --label:#101522;
+  --label-1:#101522;
+  --label-2:#3D4559;
+  --label-3:#8A92A6;
+  --label-4:#B7BDCC;
+  --blue:#2E63F6;
+  --blue-tap:#1E4FD8;
+  --blue-soft:#EAF1FF;
+  --green:#22A06B;
+  --red:#D9534A;
+  --orange:#E28A1C;
+  --yellow:#F0B429;
+  --purple:#7357F0;
+  --purple-soft:#F1ECFF;
+  --radius:18px;
+  --radius-lg:24px;
+  --shadow:0 1px 2px rgba(16,21,34,.03);
+  --shadow-card:0 1px 2px rgba(16,21,34,.03),0 8px 22px rgba(16,21,34,.045);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","PingFang SC","Noto Sans SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+}
+body{font-size:16px;letter-spacing:.05px;background:var(--bg);color:var(--label);}
+
+/* ---------- 顶栏：首页隐藏，由页面自身页头承担 ---------- */
+.topbar{background:#F7F8FC;border-bottom:.5px solid var(--separator);}
+.topbar.is-home{display:none;}
+.topbar-title{font-size:16px;font-weight:700;letter-spacing:-.2px;}
+.topbar-btn{color:var(--label-2);border-radius:12px;}
+.topbar-btn:hover{background:#EAEDF6;}
+
+/* ---------- 侧边栏导航（分组） ---------- */
+.sidebar{width:288px;background:#FFFFFF;border-right:1px solid var(--separator);}
+.sidebar-header{padding:52px 22px 18px;}
+.sidebar-avatar{
+  width:48px;height:48px;border-radius:15px;
+  background:linear-gradient(140deg,#2E63F6,#5145E5);
+  font-size:17px;font-weight:800;letter-spacing:.5px;margin-bottom:14px;
+  box-shadow:0 6px 16px rgba(46,99,246,.28);
+}
+.sidebar-title{font-size:20px;font-weight:800;letter-spacing:-.3px;}
+.sidebar-subtitle{font-size:11px;font-weight:700;letter-spacing:1.6px;color:var(--label-3);margin-top:3px;}
+.sidebar-nav{padding:4px 12px 12px;}
+.nav-group{
+  font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--label-4);
+  padding:14px 12px 6px;text-transform:uppercase;
+}
+.nav-item{
+  display:flex;align-items:center;gap:11px;
+  padding:10px 12px;border-radius:12px;
+  font-size:14.5px;font-weight:600;color:var(--label-2);
+  transition:background .15s ease,color .15s ease,transform .1s ease;
+  position:relative;
+}
+.nav-item:hover{background:#F1F3F9;}
+.nav-item:active{transform:scale(.985);}
+.nav-item.active{background:linear-gradient(135deg,#2E63F6,#5145E5);color:#fff;box-shadow:0 6px 16px rgba(46,99,246,.28);}
+.nav-item.active .nav-icon{color:#fff;opacity:1;}
+.nav-icon{width:20px;height:20px;display:flex;align-items:center;justify-content:center;color:var(--label-3);flex-shrink:0;transition:color .15s;}
+.nav-item:hover .nav-icon{color:var(--blue);}
+.nav-item.active .nav-icon{color:#fff;}
+.nav-icon svg{width:18px;height:18px;display:block;}
+.nav-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sidebar-footer{padding:14px 18px calc(14px + var(--safe-bottom));font-size:11.5px;color:var(--label-4);border-top:1px solid var(--separator);}
+
+/* ---------- 内容区与通用页头 ---------- */
+.content{padding:0 16px 120px;}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;padding:16px 2px 4px;}
+.page-kicker{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--label-3);text-transform:uppercase;}
+.page-title{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.2;margin-top:3px;}
+.page-sub{font-size:13px;color:var(--label-3);margin-top:4px;}
+.section-title{font-size:22px;font-weight:800;letter-spacing:-.4px;padding:16px 2px 10px;}
+
+/* ---------- 卡片统一 ---------- */
+.card{
+  background:var(--card);border-radius:18px;
+  border:1px solid #E7E9F1;
+  box-shadow:0 1px 2px rgba(16,21,34,.03),0 8px 22px rgba(16,21,34,.035);
+  padding:16px;margin-bottom:12px;
+}
+.card-title{font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--label-3);margin-bottom:10px;text-transform:uppercase;}
+
+/* ---------- 按钮统一 ---------- */
+.report-btn{
+  background:#FFFFFF;border:1px solid #E3E6EF;border-radius:14px;
+  font-size:14.5px;font-weight:700;padding:13px 14px;
+  transition:transform .12s ease,background .15s ease,border-color .15s ease;
+}
+.report-btn:hover{background:#F7F8FD;border-color:#D5DAE8;}
+.report-btn:active{transform:scale(.985);}
+.edit-btn{border-radius:10px;color:var(--blue);font-size:12px;font-weight:700;padding:6px 10px;background:rgba(46,99,246,.08);transition:background .15s,transform .1s;}
+.edit-btn:hover{background:rgba(46,99,246,.14);}
+.edit-btn:active{transform:scale(.94);}
+.icon-btn{
+  width:40px;height:40px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--label-2);background:#FFFFFF;border:1px solid #E3E6EF;transition:background .15s,transform .1s,border-color .15s;
+}
+.icon-btn:hover{background:#F3F5FB;border-color:#D5DAE8;}
+.icon-btn:active{transform:scale(.94);}
+.icon-btn svg{width:19px;height:19px;display:block;}
+.icon-btn.primary{background:linear-gradient(135deg,#2E63F6,#5145E5);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(46,99,246,.25);}
+.icon-btn.primary:hover{filter:brightness(1.04);}
+.icon-btn.ghost{background:transparent;border-color:transparent;}
+.icon-btn.ghost:hover{background:#EAEDF6;}
+.link-btn{background:none;border:none;color:var(--blue);font-size:13px;font-weight:700;padding:2px 2px;border-radius:8px;transition:opacity .15s;}
+.link-btn:hover{opacity:.75;}
+
+/* ---------- 弹窗与输入 ---------- */
+.sheet{border-radius:26px 26px 0 0;background:#fff;box-shadow:0 -8px 40px rgba(16,21,34,.18);}
+.sheet-title{font-size:17px;font-weight:800;letter-spacing:-.2px;margin-bottom:14px;}
+.sheet-input,.sheet-textarea,select.sheet-input{
+  border-radius:13px;border:1px solid #E1E5EF;background:#F7F8FC;
+  font-size:15.5px;transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.sheet-input:focus,.sheet-textarea:focus{background:#fff;border-color:var(--blue);box-shadow:0 0 0 3px rgba(46,99,246,.12);}
+.sheet-label{font-size:12.5px;font-weight:700;letter-spacing:.2px;color:var(--label-3);margin-bottom:7px;}
+.sheet-btn{border-radius:14px;font-size:15.5px;font-weight:700;transition:transform .12s ease,filter .15s ease;}
+.sheet-btn-primary{background:linear-gradient(135deg,#2E63F6,#5145E5);color:#fff;box-shadow:0 6px 16px rgba(46,99,246,.24);}
+.sheet-btn-primary:hover{filter:brightness(1.04);}
+.sheet-btn-secondary{background:#EEF1F8;color:var(--label-2);}
+.sheet-btn-secondary:hover{background:#E4E8F3;}
+.cat-opt{border-radius:11px;font-size:13.5px;font-weight:600;border:1px solid #E3E6EF;background:#F7F8FC;transition:background .15s,border-color .15s;}
+.cat-opt.selected{background:var(--blue);border-color:var(--blue);color:#fff;}
+
+/* ---------- 首页 ---------- */
+.home-top{display:flex;align-items:flex-start;justify-content:space-between;padding:16px 2px 0;}
+.home-brand{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.15;}
+.home-sub{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--label-3);margin-top:3px;}
+.home-today{margin:20px 2px 12px;}
+.home-today-cn{font-size:30px;font-weight:800;letter-spacing:-.8px;line-height:1.2;}
+.home-today-en{font-size:13.5px;font-weight:600;color:var(--label-3);margin-top:3px;}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+.stat-tile{background:#EBEDF4;border-radius:16px;padding:12px 12px 11px;min-width:0;}
+.stat-tile b{display:block;font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1.2;}
+.stat-tile span{display:block;font-size:12px;font-weight:600;color:var(--label-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.panel{border-radius:22px;padding:18px;margin-bottom:14px;border:1px solid transparent;}
+.panel-finance{background:#EDF4FF;border-color:#D9E7FF;}
+.panel-action{background:#FFF7EA;border-color:#F5E5C8;}
+.panel-ideas{background:#F3EFFF;border-color:#E3DAFF;}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px;}
+.panel-kicker{font-size:11px;font-weight:800;letter-spacing:1.4px;}
+.panel-title{font-size:20px;font-weight:800;letter-spacing:-.4px;margin-top:3px;}
+.panel-ico{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.7);border:1px solid rgba(16,21,34,.05);flex-shrink:0;transition:transform .12s ease,background .15s ease;}
+.panel-ico:hover{background:#fff;}
+.panel-ico:active{transform:scale(.94);}
+.panel-ico svg{width:19px;height:19px;display:block;}
+.panel-finance .panel-kicker,.panel-finance .panel-ico{color:#2B62DA;}
+.panel-action .panel-kicker,.panel-action .panel-ico{color:#B2741B;}
+.panel-ideas .panel-kicker,.panel-ideas .panel-ico{color:#6E52D9;}
+
+.fin-cap{font-size:13px;font-weight:600;color:#5B6B8C;}
+.fin-num{font-size:38px;font-weight:800;letter-spacing:-1.5px;line-height:1.15;color:#1F55C8;margin:2px 0 4px;font-variant-numeric:tabular-nums;}
+.fin-row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700;color:#5B6B8C;}
+.fin-pct{font-size:17px;font-weight:800;color:#2B62DA;}
+.bar{height:8px;border-radius:99px;background:rgba(46,99,246,.16);margin:8px 0 16px;overflow:hidden;}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5C8DFF,#2E63F6);transition:width .5s cubic-bezier(.4,0,.2,1);}
+.fin-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;}
+.fin-gap{font-size:22px;font-weight:800;letter-spacing:-.4px;color:#101522;margin-top:2px;}
+.cta-ghost{background:rgba(46,99,246,.12);color:#1F55C8;font-size:13px;font-weight:700;padding:10px 14px;border-radius:13px;white-space:nowrap;transition:background .15s,transform .1s;}
+.cta-ghost:hover{background:rgba(46,99,246,.18);}
+.cta-ghost:active{transform:scale(.97);}
+.fin-dates{font-size:12.5px;font-weight:600;color:#6A7A99;margin-top:14px;font-variant-numeric:tabular-nums;}
+
+.act-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.act-head-title{font-size:18px;font-weight:800;letter-spacing:-.3px;color:#101522;}
+.pill-num{background:#FFE7C8;color:#A55F09;font-size:13px;font-weight:800;padding:5px 12px;border-radius:99px;font-variant-numeric:tabular-nums;}
+.pill-num:hover{background:#FFDFB5;}
+.act-sub{font-size:13px;font-weight:600;color:#A0702F;margin-top:4px;}
+.act-divider{height:1px;background:rgba(178,116,27,.16);margin:12px 0;}
+.act-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.act-row-title{font-size:15px;font-weight:800;color:#101522;}
+.act-row .link-btn{color:#A55F09;}
+.act-goal{display:flex;align-items:center;gap:8px;padding:6px 0;}
+.act-check{width:20px;height:20px;border-radius:7px;border:1.8px solid #E09A2E;background:transparent;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .1s;}
+.act-check:active{transform:scale(.9);}
+.act-check.done{background:#E28A1C;border-color:#E28A1C;}
+.act-goal-text{flex:1;min-width:0;font-size:14px;font-weight:600;color:#2B2416;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.act-goal-text.done{color:#9B8B70;text-decoration:line-through;}
+.act-empty{font-size:13px;color:#A89372;padding:4px 0;}
+.htask{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid rgba(178,116,27,.12);}
+.htask-check{width:20px;height:20px;border-radius:50%;border:1.8px solid #E09A2E;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .1s;}
+.htask-check:active{transform:scale(.9);}
+.htask-check.done{background:#E28A1C;border-color:#E28A1C;}
+.htask-main{flex:1;min-width:0;}
+.htask-text{font-size:14px;font-weight:600;color:#2B2416;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.htask-text.done{color:#9B8B70;text-decoration:line-through;}
+.htask-src{display:inline-block;font-size:10px;font-weight:700;color:#A55F09;background:rgba(255,255,255,.75);padding:1px 6px;border-radius:6px;margin-top:3px;}
+.htask-src.home{color:#2B62DA;}
+.htask-src.study{color:#6E52D9;}
+.mini-btn{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#9A7A4A;background:rgba(255,255,255,.7);border:1px solid rgba(178,116,27,.18);flex-shrink:0;transition:background .15s,transform .1s;}
+.mini-btn:hover{background:#fff;}
+.mini-btn:active{transform:scale(.9);}
+.mini-btn[disabled]{opacity:.35;}
+.mini-btn.danger{color:#C24A3F;}
+.up-item{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13.5px;font-weight:600;color:#3A2A10;}
+.up-item .up-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.up-item .up-meta{font-size:11.5px;font-weight:700;color:#A55F09;flex-shrink:0;}
+.up-item .up-date{font-size:11px;font-weight:600;color:#A89372;flex-shrink:0;}
+
+.idea-sub{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:#6B5C96;margin-bottom:10px;}
+.idea-sub .link-btn{color:#6E52D9;}
+.idea-card{background:#fff;border-radius:16px;padding:14px;border:1px solid rgba(110,82,217,.10);}
+.idea-meta{font-size:12px;font-weight:600;color:#8D80B3;}
+.idea-text{font-size:15px;font-weight:700;color:#1B1730;line-height:1.5;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
+.idea-more{color:#6E52D9;margin-top:10px;}
+
+/* ---------- 二级导航（逆转王者内部） ---------- */
+.subnav{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 12px;-webkit-overflow-scrolling:touch;}
+.subnav::-webkit-scrollbar{display:none;}
+.subnav-item{flex:0 0 auto;padding:8px 15px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--label-2);background:#E9ECF5;border:1px solid transparent;transition:background .15s,color .15s,transform .1s;}
+.subnav-item:hover{background:#DFE4F1;}
+.subnav-item:active{transform:scale(.97);}
+.subnav-item.active{background:linear-gradient(135deg,#2E63F6,#5145E5);color:#fff;box-shadow:0 6px 14px rgba(46,99,246,.24);}
+.pane-head{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 8px;}
+.pane-title{font-size:16px;font-weight:800;letter-spacing:-.2px;}
+
+/* ---------- 设置页 ---------- */
+.set-list{display:flex;flex-direction:column;gap:10px;}
+.set-item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E7E9F1;border-radius:16px;padding:15px 16px;text-align:left;width:100%;transition:background .15s,border-color .15s,transform .1s;}
+.set-item:hover{background:#F8F9FD;border-color:#D9DEEC;}
+.set-item:active{transform:scale(.99);}
+.set-ico{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.set-ico svg{width:19px;height:19px;}
+.set-ico.blue{background:#EAF1FF;color:#2B62DA;}
+.set-ico.green{background:#E7F6EF;color:#1E8A5C;}
+.set-ico.amber{background:#FFF3E0;color:#B2741B;}
+.set-main{flex:1;min-width:0;}
+.set-name{font-size:15px;font-weight:700;color:var(--label);}
+.set-desc{font-size:12.5px;color:var(--label-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.set-arrow{color:var(--label-4);flex-shrink:0;display:flex;}
+.set-note{font-size:12px;color:var(--label-3);text-align:center;padding:14px 0 4px;}
+
+/* ---------- 悬浮快捷入口（新增待办 / 记录灵感 / 添加心愿） ---------- */
+.fab-quick .fab-round{font-size:0;}
+.fab-quick .fab-round svg{width:19px;height:19px;color:#2C3447;}
+.fab-quick .fab-toggle{background:linear-gradient(135deg,#2E63F6,#5145E5);color:#fff;border-color:transparent;box-shadow:0 8px 22px rgba(46,99,246,.34);font-size:22px;}
+.fab-quick .fab-round{background:rgba(255,255,255,.9);}
+.fab-q-item{display:flex;align-items:center;gap:8px;}
+.fab-q-tip{font-size:12px;font-weight:700;color:var(--label-2);background:rgba(255,255,255,.92);border:1px solid #E3E6EF;border-radius:10px;padding:5px 9px;white-space:nowrap;box-shadow:0 2px 8px rgba(16,21,34,.08);}
+
+/* ---------- 响应式 ---------- */
+@media (min-width:760px){
+  .content{max-width:760px;margin:0 auto;padding:0 24px 120px;width:100%;}
+  .fab-cluster{right:calc(50% - 380px + 16px);}
+}
+@media (max-width:360px){
+  .home-today-cn{font-size:26px;}
+  .fin-num{font-size:32px;}
+  .panel{padding:15px;}
+  .stat-tile b{font-size:19px;}
+}
+
+/* ---------- 任务委托标签统一为胶囊 ---------- */
+.task-tabs{gap:8px;margin-bottom:12px;}
+.task-tab{flex:0 0 auto;padding:9px 16px;border-radius:999px;background:#E9ECF5;font-size:13.5px;font-weight:700;color:var(--label-2);transition:background .15s,color .15s,transform .1s;}
+.task-tab:hover{background:#DFE4F1;}
+.task-tab:active{transform:scale(.97);}
+.task-banner{border-radius:14px;font-size:13.5px;font-weight:700;}
+.task-icon-btn{width:38px;height:38px;border-radius:12px;background:#FFFFFF;border:1px solid #E3E6EF;transition:background .15s,border-color .15s,transform .1s;}
+.task-icon-btn:hover{background:#F3F5FB;border-color:#D5DAE8;}
+.task-icon-btn:active{transform:scale(.94);}
 </style>
 </head>
 <body>
@@ -869,23 +1139,7 @@ input,textarea{font-family:inherit;}
       <div class="sidebar-title">LIFE BALANCE</div>
       <div class="sidebar-subtitle">STUDIO</div>
     </div>
-    <nav class="sidebar-nav">
-      <a class="nav-item active" data-module="home">
-        <span class="nav-icon">🏠</span><span>今日战况</span>
-      </a>
-      <a class="nav-item" data-module="study">
-        <span class="nav-icon">📖</span><span>逆转王者</span>
-      </a>
-      <a class="nav-item" data-module="task">
-        <span class="nav-icon">📋</span><span>任务委托</span>
-      </a>
-      <a class="nav-item" data-module="money">
-        <span class="nav-icon">💰</span><span>FUCK YOU MONEY</span>
-      </a>
-      <a class="nav-item" data-module="finance">
-        <span class="nav-icon">📊</span><span>经济战报</span>
-      </a>
-    </nav>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
     <div class="sidebar-footer">
       <span>v<span id="appVerLabel">3.0.1</span> · 浅色模式锁定</span>
       <button id="checkUpdateBtn" type="button" style="margin-top:8px;width:100%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;">检查更新</button>
@@ -906,13 +1160,22 @@ input,textarea{font-family:inherit;}
     <section class="content" id="content"></section>
 
     <!-- 底部悬浮圆球导航(仅首页)：点一下展开 导入 / 导出 / 刷新 -->
-    <div class="fab-cluster" id="fabCluster">
+    <div class="fab-cluster fab-quick" id="fabCluster">
       <div class="fab-actions" id="fabActions">
-        <button class="fab-round" id="fabImport" aria-label="导入数据">🪄</button>
-        <button class="fab-round" id="fabExport" aria-label="导出数据">🎞️</button>
-        <button class="fab-round" id="fabRefresh" aria-label="刷新">🔁</button>
+        <div class="fab-q-item">
+          <span class="fab-q-tip">添加心愿</span>
+          <button class="fab-round" id="fabWish" aria-label="添加心愿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z"/><path d="M19 16l.7 1.8L21.5 18.5l-1.8.7L19 21l-.7-1.8L16.5 18.5l1.8-.7z"/></svg></button>
+        </div>
+        <div class="fab-q-item">
+          <span class="fab-q-tip">记录灵感</span>
+          <button class="fab-round" id="fabInspire" aria-label="记录灵感"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5"/><path d="M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.9 1 .9 1.7v.5h5.4v-.5c0-.7.4-1.3.9-1.7A6 6 0 0 0 12 3z"/></svg></button>
+        </div>
+        <div class="fab-q-item">
+          <span class="fab-q-tip">新增待办</span>
+          <button class="fab-round" id="fabTodo" aria-label="新增待办"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/></svg></button>
+        </div>
       </div>
-      <button class="fab-toggle" id="fabToggle" aria-label="数据与刷新">⋯</button>
+      <button class="fab-toggle" id="fabToggle" aria-label="快捷操作">＋</button>
     </div>
   </main>
 </div>
@@ -1050,7 +1313,7 @@ const DB = {
 // ===== 数据持久化(localStorage) =====
 const STORAGE_KEY = 'life_balance_studio_v1';
 const DB_VERSION = 'v3_rebuild';
-const APP_VERSION = '3.5.1'; // App 版本号（用于自检测自刷新，与仓库根目录 version.json 保持一致）
+const APP_VERSION = '3.6.0'; // App 版本号（用于自检测自刷新，与仓库根目录 version.json 保持一致）
 
 // v3.5.0 新字段兜底：旧 localStorage / 旧备份导入后结构自动补齐
 function normalizeDB(){
@@ -1690,10 +1953,71 @@ sidebarOverlay.onclick=()=>closeSidebar();
 function openSidebar(){ sidebar.classList.add('open'); sidebarOverlay.classList.add('show'); }
 function closeSidebar(){ sidebar.classList.remove('open'); sidebarOverlay.classList.remove('show'); }
 
+// ===== 侧边栏导航（分组 + 线性图标） =====
+const LB_ICONS = {
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="8.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="5" rx="2"/><rect x="13.5" y="11" width="7.5" height="10" rx="2"/><rect x="3" y="14.5" width="7.5" height="6.5" rx="2"/></svg>',
+  wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H17a2 2 0 0 1 2 2v1"/><path d="M3 7.5V17a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H5.5A2.5 2.5 0 0 1 3 7.5z"/><path d="M16.5 14h1.5"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"/><path d="M10 20V5"/><path d="M16 20v-6"/><path d="M21 20H3"/></svg>',
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>',
+  flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4.5L17 13H5"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="m8 12.2 2.7 2.8L16 9.4"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.4 4 5v13.5c3-.6 6 0 8 1.5 2-1.5 5-2.1 8-1.5V5c-3-.6-6 0-8 1.5z"/><path d="M12 6.5V20"/></svg>',
+  library:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v15"/><path d="M8.5 20h10.5a1 1 0 0 0 1-1V8.5a1 1 0 0 0-1-1H11"/><path d="M3 20h18"/></svg>',
+  bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5"/><path d="M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.9 1 .9 1.7v.5h5.4v-.5c0-.7.4-1.3.9-1.7A6 6 0 0 0 12 3z"/></svg>',
+  clipboard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6H9z"/><path d="M9 11h6M9 15h4"/></svg>',
+  sliders:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>',
+  calendarCheck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m9 15 2 2 4-4"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
+  pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  sparkles:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
+  upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>',
+  download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"/><path d="M20 20v-4.5h-4.5"/></svg>',
+  arrowRight:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>'
+};
+function ico(name){ return LB_ICONS[name] || ''; }
+
+const NAV_GROUPS = [
+  { label:'工作台', items:[
+    { key:'home', module:'home', label:'总览', icon:'home' }
+  ]},
+  { label:'财富系统', items:[
+    { key:'money', module:'money', label:'FUCK YOU MONEY', icon:'wallet' },
+    { key:'finance', module:'finance', label:'经济战报', icon:'chart' },
+    { key:'goal', module:'goal', label:'财富目标', icon:'target' }
+  ]},
+  { label:'逆转王者', items:[
+    { key:'study:yearly', module:'study', tab:'yearly', label:'年度计划', icon:'flag' },
+    { key:'study:daily', module:'study', tab:'daily', label:'每日待办', icon:'check' },
+    { key:'study:study', module:'study', tab:'study', label:'学习任务', icon:'book' },
+    { key:'study:books', module:'study', tab:'books', label:'书架', icon:'library' },
+    { key:'study:inspire', module:'study', tab:'inspire', label:'灵感', icon:'bulb' }
+  ]},
+  { label:'任务委托', items:[
+    { key:'task', module:'task', label:'任务委托', icon:'clipboard' }
+  ]},
+  { label:'系统设置', items:[
+    { key:'settings', module:'settings', label:'系统设置', icon:'sliders' }
+  ]}
+];
+function renderSidebarNav(){
+  const nav = document.getElementById('sidebarNav');
+  if(!nav) return;
+  nav.innerHTML = NAV_GROUPS.map(g=>`
+    <div class="nav-group">${g.label}</div>
+    ${g.items.map(it=>`
+      <a class="nav-item" data-module="${it.module}" ${it.tab?`data-tab="${it.tab}"`:''} data-key="${it.key}">
+        <span class="nav-icon">${ico(it.icon)}</span><span class="nav-label">${it.label}</span>
+      </a>`).join('')}
+  `).join('');
+}
+renderSidebarNav();
 document.querySelectorAll('.nav-item').forEach(item=>{
   item.onclick=()=>{
     haptic();
     const m = item.dataset.module;
+    if(item.dataset.tab) state.studyTab = item.dataset.tab;
     switchModule(m);
     closeSidebar();
   };
@@ -1701,9 +2025,16 @@ document.querySelectorAll('.nav-item').forEach(item=>{
 
 function switchModule(m){
   state.currentModule = m;
-  document.querySelectorAll('.nav-item').forEach(i=>i.classList.toggle('active', i.dataset.module===m));
-  const titles = {home:'',study:'逆转王者',task:'任务委托',money:'FUCK YOU MONEY',finance:'经济战报'};
-  document.getElementById('topbarTitle').textContent = titles[m];
+  const studyTab = state.studyTab || 'daily';
+  document.querySelectorAll('.nav-item').forEach(i=>{
+    const sameMod = i.dataset.module===m;
+    const tab = i.dataset.tab;
+    const active = sameMod && (!tab || tab===studyTab);
+    i.classList.toggle('active', active);
+  });
+  const titles = {home:'',study:'',task:'',money:'',finance:'',goal:'',settings:''};
+  document.getElementById('topbarTitle').textContent = titles[m] || '';
+  document.getElementById('topbar').classList.toggle('is-home', m==='home');
   document.getElementById('fabCluster').classList.toggle('hidden', m!=='home');
   if(m!=='home' && typeof closeFabCluster==='function') closeFabCluster();
   const content = document.getElementById('content');
@@ -1711,9 +2042,19 @@ function switchModule(m){
   content.classList.remove('fade-in');
   void content.offsetWidth;
   content.classList.add('fade-in');
-  const renderer = {home:renderHome, study:renderStudy, task:renderTask, money:renderMoney, finance:renderFinanceModule}[m];
+  const renderer = {home:renderHome, study:renderStudy, task:renderTask, money:renderMoney, finance:renderFinanceModule, goal:renderGoal, settings:renderSettings}[m];
   renderer && renderer(content);
   content.scrollTop=0;
+}
+
+// 刷新当前页面（保留当前模块与二级标签）
+function refreshCurrentPage(){
+  const el = document.getElementById('content');
+  if(!el) return;
+  const m = state.currentModule;
+  const map = {home:renderHome, study:renderStudy, task:renderTask, money:renderMoney, finance:renderFinanceModule, goal:renderGoal, settings:renderSettings};
+  const r = map[m];
+  if(r) r(el);
 }
 
 // ===== 底部抽屉 =====
@@ -1827,82 +2168,156 @@ function daysToBday(bd){
 }
 
 // ===== 首页 =====
+function homeWeekdayEn(d){
+  return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()];
+}
+function goStudyTab(tab){
+  state.studyTab = tab || 'daily';
+  switchModule('study');
+}
+
 function renderHome(c){
-  const remaining = todayRemainingTasks();
+  const today = new Date();
   syncLootToBase();
   const savedAmount = getSavedAmount();
   const target = DB.savingsPlan.target || 100000;
   const progress = target > 0 ? Math.round(savedAmount/target*100) : 0;
   const diff = target - savedAmount;
-
-  const today = new Date();
   const endDate = new Date(DB.savingsPlan.endDate||'2028-07-01');
   const isEnded = today > endDate;
   const isSuccess = isEnded && savedAmount >= target;
-  const isFailed = isEnded && savedAmount < target;
 
-  const timerStr = DB.study.timerActive ? formatTimerDuration(Date.now() - DB.study.timerStart) : '00:00:00';
-
+  const y = today.getFullYear();
+  const goals = getYearlyGoals(y);
+  const goalsDone = goals.filter(g=>g.done).length;
   const allInsp = getAllInspirations();
-  const monthInsp = allInsp.filter(i=>(i.date||'').startsWith(todayStr().slice(0,7))).length;
   const freeCnt = getFreeInspirationCount();
-  const bookCnt = allInsp.length - freeCnt;
+  const rules = getActivePlanRules();
+  ensureUpcomingPlanTasks();
+  const ds = todayStr();
+  const tasks = DB.study.tasks[ds]||[];
+  const remaining = tasks.filter(t=>!t.done).length;
+  const recent = allInsp[0] || null;
+
+  const tick = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const startTxt = (DB.savingsPlan.startDate||'').replace(/-/g,'.');
+  const endTxt = (DB.savingsPlan.endDate||'').replace(/-/g,'.');
+
+  // 近期计划：按截止日排序的大目标 / 长计划
+  const upcoming = (DB.study.bigGoals||[]).filter(g=>g.active!==false)
+    .slice().sort((a,b)=>String(a.deadline||'9999').localeCompare(String(b.deadline||'9999'))).slice(0,3);
+  const upcomingHTML = upcoming.length ? upcoming.map(g=>`
+      <div class="up-item">
+        <span class="up-name">${escTask(g.title)}</span>
+        <span class="up-meta">${g.progress||0}%</span>
+        <span class="up-date">${g.deadline||'未设截止'}</span>
+      </div>`).join('') : '<div class="act-empty">还没有长计划，可在「逆转王者 · 年度计划」里添加</div>';
+
+  const recentShort = recent && recent.date && /^\d{4}-\d{2}-\d{2}$/.test(recent.date)
+    ? recent.date.slice(5).replace('-','月')+'日' : (recent ? (recent.date||'') : '');
 
   c.innerHTML = `
-    <div class="home-header">${fmtDate()}</div>
-    <div class="section-title">今日战况</div>
-
-    <!-- 紧凑统计条 -->
-    <div class="stat-strip">
-      <div class="stat-cell"><div class="stat-num">${remaining}</div><div class="stat-lab">待办</div></div>
-      <div class="stat-cell"><div class="stat-num">${monthInsp}</div><div class="stat-lab">随笔</div></div>
-      <div class="stat-cell"><div class="stat-num">${progress}%</div><div class="stat-lab">进度</div></div>
+    <div class="home-top">
+      <div>
+        <div class="home-brand">Life Balance</div>
+        <div class="home-sub">YOUR PERSONAL WORKSPACE</div>
+      </div>
+      <button class="icon-btn ghost" onclick="openSidebar()" aria-label="菜单">${ico('menu')}</button>
     </div>
 
-    <!-- 金币大盘（瘦身：浅蓝 tint + 左细蓝条 + 轻量数据深挖入口） -->
-    <div class="money-hero">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-        <div class="money-hero-label">${isEnded?(isSuccess?'🎉 任务成功':'💔 任务失败'):'💰 金币大盘'}</div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span class="data-deep-link" onclick="switchModule('finance')" title="${renderFinanceBrief(state.archiveYear)}">📊 数据深挖 ›</span>
-          <button class="edit-btn" style="color:#3A6EA5;font-size:12px;" onclick="editSavingsPlanHome()">编辑</button>
-        </div>
-      </div>
-      <div class="money-hero-row">
+    <div class="home-today">
+      <div class="home-today-cn">今日，${today.getMonth()+1}月${today.getDate()}日</div>
+      <div class="home-today-en">${homeWeekdayEn(today)} · ${y}</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-tile"><b>${remaining}</b><span>待办事项</span></div>
+      <div class="stat-tile"><b>${allInsp.length}</b><span>灵感记录</span></div>
+      <div class="stat-tile"><b>${progress}%</b><span>年度目标</span></div>
+    </div>
+
+    <section class="panel panel-finance">
+      <div class="panel-head">
         <div>
-          <div class="money-hero-saved"><span class="currency">¥</span>${fmtMoney(savedAmount)}</div>
-          <div class="money-hero-target">目标 ¥ ${fmtMoney(target)} · ${DB.savingsPlan.startDate||'未设置'} → ${DB.savingsPlan.endDate||'未设置'}</div>
+          <div class="panel-kicker">01 / FINANCIAL GOAL</div>
+          <div class="panel-title">${isEnded ? (isSuccess?'🎉 任务成功':'💔 任务失败') : '财富自由计划'}</div>
         </div>
-        <div class="ring-wrap">
-          <svg width="64" height="64">
-            <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
-            <circle class="ring-fg" cx="32" cy="32" r="26"
-              stroke-dasharray="${2*Math.PI*26}"
-              stroke-dashoffset="${2*Math.PI*26*Math.max(0,(1-progress/100))}"></circle>
-          </svg>
-          <div class="ring-text">${progress}%</div>
+        <button class="panel-ico" onclick="editSavingsPlanHome()" aria-label="编辑财富目标">${ico('wallet')}</button>
+      </div>
+      <div class="fin-cap">当前累计存款</div>
+      <div class="fin-num">¥${fmtMoney(savedAmount)}</div>
+      <div class="fin-row"><span>目标 ¥${fmtMoney(target)}</span><span class="fin-pct">${progress}%</span></div>
+      <div class="bar"><i style="width:${Math.max(0,Math.min(100,progress))}%"></i></div>
+      <div class="fin-bottom">
+        <div>
+          <div class="fin-cap">距离目标</div>
+          <div class="fin-gap">¥${fmtMoney(Math.max(0,diff))}</div>
         </div>
+        <button class="cta-ghost" onclick="switchModule('finance')">查看财务分析 →</button>
       </div>
-      <div class="diff-block">
-        <span class="diff-label">距目标还差</span>
-        <span class="diff-value"><span class="currency">¥</span>${fmtMoney(Math.max(0,diff))}</span>
-        <span class="diff-tail">达成自由</span>
-      </div>
-    </div>
+      <div class="fin-dates">${startTxt || '未设置'} — ${endTxt || '未设置'}</div>
+    </section>
 
-    <!-- 年度计划（含今年目标 / 长计划同步 / 今日待办） -->
-    ${renderYearPlanCard()}
-
-    <!-- 灵感随笔（解除书籍强绑定，可选标签关联） -->
-    <div class="tint-card tint-purple">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;" onclick="openInspirationTimeline()">
-        <div style="flex:1;min-width:0;">
-          <div style="font-size:15px;font-weight:700;color:#6B4A9E;">💡 灵感随笔</div>
-          <div style="font-size:12px;color:var(--label-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${allInsp.length>0?'共 '+allInsp.length+' 条 · '+freeCnt+' 条纯随笔 · '+bookCnt+' 条读书笔记':'想到就记，不必先选书'}</div>
+    <section class="panel panel-action">
+      <div class="panel-head">
+        <div>
+          <div class="panel-kicker">02 / ACTION PLAN</div>
+          <div class="panel-title">计划与执行</div>
         </div>
-        <button class="edit-btn" style="color:#6B4A9E;background:rgba(255,255,255,.75);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;flex-shrink:0;" onclick="event.stopPropagation();openQuickInspiration()">＋ 随笔</button>
+        <span class="panel-ico">${ico('calendarCheck')}</span>
       </div>
-    </div>
+      <div class="act-head">
+        <span class="act-head-title">${y} 年度计划</span>
+        <button class="pill-num" onclick="openYearlyGoalsEditor()">${goalsDone} / ${goals.length}</button>
+      </div>
+      <div class="act-sub">今年想完成的事情</div>
+      ${goals.length ? goals.map(g=>`
+        <div class="act-goal">
+          <div class="act-check ${g.done?'done':''}" onclick="toggleYearlyGoal('${g.id}')">${g.done?tick:''}</div>
+          <span class="act-goal-text ${g.done?'done':''}">${escTask(g.text)}</span>
+        </div>`).join('') : `<div class="act-empty">还没有写下目标，点右上角「${goalsDone} / ${goals.length}」编辑</div>`}
+      <div class="act-divider"></div>
+      <div class="act-row">
+        <span class="act-row-title">今日待办</span>
+        <button class="link-btn" onclick="addHomeTask()">+ 添加</button>
+      </div>
+      ${tasks.length ? tasks.map((t,idx)=>`
+        <div class="htask">
+          <div class="htask-check ${t.done?'done':''}" onclick="toggleHomeTask('${ds}','${t.id}')">${t.done?tick:''}</div>
+          <div class="htask-main">
+            <div class="htask-text ${t.done?'done':''}">${escTask(t.text)}</div>
+            <span class="htask-src ${t.source==='home'?'home':(t.source==='plan'?'plan':'study')}">${t.source==='plan'?'长计划':(t.source==='home'?'主页':'学习')}</span>
+          </div>
+          <button class="mini-btn" onclick="moveHomeTask('${ds}','${t.id}',-1)" ${idx===0?'disabled':''}>↑</button>
+          <button class="mini-btn" onclick="moveHomeTask('${ds}','${t.id}',1)" ${idx===tasks.length-1?'disabled':''}>↓</button>
+          ${t.source==='plan' ? `<button class="mini-btn" title="顺延到明天" onclick="deferHomePlanTask('${ds}','${t.id}')">⏭</button><button class="mini-btn danger" title="跳过今天" onclick="skipHomePlanTask('${ds}','${t.id}')">✕</button>` : ''}
+        </div>`).join('') : '<div class="act-empty">今天还没有待办事项</div>'}
+      <div class="act-divider"></div>
+      <div class="act-row">
+        <span class="act-row-title">近期计划</span>
+        <button class="link-btn" onclick="goStudyTab('yearly')">查看全部 →</button>
+      </div>
+      ${upcomingHTML}
+    </section>
+
+    <section class="panel panel-ideas">
+      <div class="panel-head">
+        <div>
+          <div class="panel-kicker">03 / IDEAS &amp; NOTES</div>
+          <div class="panel-title">灵感记录</div>
+        </div>
+        <button class="panel-ico" onclick="openQuickInspiration()" aria-label="记一条灵感">${ico('bulb')}</button>
+      </div>
+      <div class="idea-sub">
+        <span>共 ${allInsp.length} 条记录 · ${freeCnt} 条纯随笔</span>
+        <button class="link-btn" onclick="openQuickInspiration()">+ 记录</button>
+      </div>
+      <div class="idea-card" onclick="openInspirationTimeline()">
+        <div class="idea-meta">${recent ? ('最近一条灵感 · ' + recentShort) : '还没有记录'}</div>
+        <div class="idea-text">${recent ? escTask(recent.text) : '想到什么就记下来，不必先选书'}</div>
+      </div>
+      <button class="link-btn idea-more" onclick="openInspirationTimeline()">查看全部记录 →</button>
+    </section>
   `;
 }
 
@@ -1938,6 +2353,120 @@ function saveSavingsPlanHome(){
   closeSheet();
   renderHome(document.getElementById('content'));
   toast('存钱计划已更新');
+}
+
+// ===== 财富目标页（储蓄计划 / 目标进度） =====
+function renderGoal(c){
+  syncLootToBase();
+  const saved = getSavedAmount();
+  const target = DB.savingsPlan.target || 0;
+  const progress = target>0 ? Math.round(saved/target*100) : 0;
+  const gap = Math.max(0, target - saved);
+  const startTxt = (DB.savingsPlan.startDate||'').replace(/-/g,'.');
+  const endTxt = (DB.savingsPlan.endDate||'').replace(/-/g,'.');
+  c.innerHTML = `
+    <div class="page-head">
+      <div>
+        <div class="page-kicker">WEALTH SYSTEM</div>
+        <div class="page-title">财富目标</div>
+        <div class="page-sub">储蓄计划与目标进度</div>
+      </div>
+      <button class="icon-btn" onclick="editSavingsPlanHome()" aria-label="编辑目标">${ico('pen')}</button>
+    </div>
+
+    <section class="panel panel-finance" style="margin-top:8px;">
+      <div class="panel-head">
+        <div>
+          <div class="panel-kicker">FINANCIAL GOAL</div>
+          <div class="panel-title">财富自由计划</div>
+        </div>
+        <span class="panel-ico">${ico('wallet')}</span>
+      </div>
+      <div class="fin-cap">当前累计存款</div>
+      <div class="fin-num">¥${fmtMoney(saved)}</div>
+      <div class="fin-row"><span>目标 ¥${fmtMoney(target)}</span><span class="fin-pct">${progress}%</span></div>
+      <div class="bar"><i style="width:${Math.max(0,Math.min(100,progress))}%"></i></div>
+      <div class="fin-bottom">
+        <div>
+          <div class="fin-cap">距离目标</div>
+          <div class="fin-gap">¥${fmtMoney(gap)}</div>
+        </div>
+        <button class="cta-ghost" onclick="editSavingsPlanHome()">调整目标</button>
+      </div>
+      <div class="fin-dates">${startTxt || '未设置'} — ${endTxt || '未设置'}</div>
+    </section>
+
+    <div class="card">
+      <div class="card-title">储蓄计划</div>
+      <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--separator);font-size:14px;">
+        <span style="color:var(--label-3);">目标金额</span><span style="font-weight:700;">¥${fmtMoney(target)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--separator);font-size:14px;">
+        <span style="color:var(--label-3);">起始日期</span><span style="font-weight:600;">${DB.savingsPlan.startDate || '未设置'}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--separator);font-size:14px;">
+        <span style="color:var(--label-3);">截止日期</span><span style="font-weight:600;">${DB.savingsPlan.endDate || '未设置'}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:9px 0;font-size:14px;">
+        <span style="color:var(--label-3);">已累计存入</span><span style="font-weight:700;color:var(--blue);">¥${fmtMoney(saved)}</span>
+      </div>
+    </div>
+
+    <button class="report-btn" style="width:100%;color:var(--blue);" onclick="switchModule('finance')">查看经济战报 →</button>
+  `;
+}
+
+// ===== 系统设置页（导入 / 导出 / 更新） =====
+function settingsCheckUpdate(){
+  haptic();
+  toast('🔄 正在检查更新…');
+  manualCheckUpdate();
+}
+function renderSettings(c){
+  c.innerHTML = `
+    <div class="page-head">
+      <div>
+        <div class="page-kicker">SYSTEM</div>
+        <div class="page-title">系统设置</div>
+        <div class="page-sub">数据备份与软件更新</div>
+      </div>
+    </div>
+
+    <div class="set-list" style="margin-top:8px;">
+      <button class="set-item" onclick="document.getElementById('importFileInput').click()">
+        <span class="set-ico blue">${ico('upload')}</span>
+        <span class="set-main">
+          <div class="set-name">数据导入</div>
+          <div class="set-desc">从 JSON 备份恢复全部数据</div>
+        </span>
+        <span class="set-arrow">${ico('arrowRight')}</span>
+      </button>
+      <button class="set-item" onclick="exportData()">
+        <span class="set-ico green">${ico('download')}</span>
+        <span class="set-main">
+          <div class="set-name">数据导出</div>
+          <div class="set-desc">${lastExportLabel()}</div>
+        </span>
+        <span class="set-arrow">${ico('arrowRight')}</span>
+      </button>
+      <button class="set-item" onclick="settingsCheckUpdate()">
+        <span class="set-ico amber">${ico('refresh')}</span>
+        <span class="set-main">
+          <div class="set-name">软件更新</div>
+          <div class="set-desc">当前版本 v${APP_VERSION}</div>
+        </span>
+        <span class="set-arrow">${ico('arrowRight')}</span>
+      </button>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="card-title">关于数据</div>
+      <div style="font-size:13px;color:var(--label-3);line-height:1.7;">
+        所有数据只保存在这台设备的浏览器里，不会上传到任何服务器。换手机、换浏览器或清缓存前，请先导出一份 JSON 备份。
+      </div>
+    </div>
+    <div class="set-note">LIFE BALANCE STUDIO · v${APP_VERSION}</div>
+  `;
 }
 
 // ===== 年度存档分析 =====
@@ -2565,7 +3094,12 @@ function autoGeneratePlan(year){
 function renderFinanceModule(c){
   const view = state.financeView || 'report';
   c.innerHTML = `
-    <div class="section-title">经济战报</div>
+    <div class="page-head">
+      <div>
+        <div class="page-kicker">FINANCE REPORT</div>
+        <div class="page-title" style="font-size:24px;">经济战报</div>
+      </div>
+    </div>
     <!-- 视图切换：经济战报 / 封存卷轴 -->
     <div style="display:flex;gap:6px;margin-bottom:8px;">
       <button style="flex:1;padding:9px 0;font-size:13px;font-weight:600;border-radius:10px;border:1px solid ${view==='report'?'#DCEAFF':'#ECECF0'};background:${view==='report'?'#F3F8FF':'#FFFFFF'};color:${view==='report'?'#2C659E':'var(--label-2)'};" onclick="state.financeView='report';renderFinanceModule(document.getElementById('content'))">📊 经济战报</button>
@@ -3102,7 +3636,12 @@ function renderMoney(c){
   const advanceCount = fin.advanceCount || 0;
 
   c.innerHTML = `
-    <div class="section-title">月度现金流监控</div>
+    <div class="page-head">
+      <div>
+        <div class="page-kicker">CASH FLOW</div>
+        <div class="page-title" style="font-size:24px;">月度现金流监控</div>
+      </div>
+    </div>
     <div class="month-nav">
       <button class="month-nav-btn" onclick="changeMonth(-1)">‹</button>
       <div class="month-title">${y}年 ${parseInt(m)}月</div>
@@ -5385,6 +5924,71 @@ function resetGoldOverride(){
 
 
 // ===== 学习板块 =====
+function studySubnavHTML(){
+  const tab = state.studyTab || 'daily';
+  const items = [['yearly','年度计划'],['daily','每日待办'],['study','学习任务'],['books','书架'],['inspire','灵感']];
+  return items.map(([k,label])=>`<button class="subnav-item ${k===tab?'active':''}" onclick="setStudyTab('${k}')">${label}</button>`).join('');
+}
+function setStudyTab(k){
+  haptic();
+  state.studyTab = k;
+  switchModule('study');
+}
+const STUDY_TICK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function studyYearlyPaneHTML(){
+  const y = new Date().getFullYear();
+  const goals = getYearlyGoals(y);
+  const rules = getActivePlanRules();
+  const done = goals.filter(g=>g.done).length;
+  return `
+    <div class="pane-head">
+      <span class="pane-title">${y} 年度计划</span>
+      <button class="icon-btn" onclick="openYearlyGoalsEditor()" aria-label="编辑年度目标">${ico('pen')}</button>
+    </div>
+    <div class="card">
+      <div class="card-title">今年想完成的事情 · ${done}/${goals.length}</div>
+      ${goals.length ? goals.map(g=>`
+        <div class="act-goal">
+          <div class="act-check ${g.done?'done':''}" onclick="toggleYearlyGoal('${g.id}')">${g.done?STUDY_TICK:''}</div>
+          <span class="act-goal-text ${g.done?'done':''}">${escTask(g.text)}</span>
+        </div>`).join('') : '<div class="act-empty">还没有年度目标，点右上角编辑添加</div>'}
+    </div>
+    <div class="card">
+      <div class="card-title">长计划 · 每日任务规则</div>
+      ${rules.length ? rules.map(g=>`
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--separator);">
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escTask(g.title)}</div>
+            <div style="font-size:12px;color:var(--label-3);margin-top:2px;">截止 ${g.deadline||'未设置'} · 进度 ${g.progress||0}%</div>
+          </div>
+          <span class="pill-num">${g.progress||0}%</span>
+        </div>`).join('') : '<div class="act-empty">还没有长计划，可在「学习任务」页添加大目标并设置每日规则</div>'}
+    </div>
+  `;
+}
+
+function studyInspirePaneHTML(){
+  const all = getAllInspirations();
+  const freeCnt = getFreeInspirationCount();
+  const bookCnt = all.length - freeCnt;
+  return `
+    <div class="pane-head">
+      <span class="pane-title">灵感与随笔</span>
+      <button class="link-btn" onclick="openQuickInspiration()">＋ 记录</button>
+    </div>
+    <div style="font-size:12.5px;color:var(--label-3);padding:0 2px 10px;">共 ${all.length} 条 · ${freeCnt} 条纯随笔 · ${bookCnt} 条读书笔记</div>
+    ${all.length ? all.map(i=>`
+      <div class="card" style="padding:14px 16px;margin-bottom:10px;">
+        <div style="font-size:12px;color:var(--label-3);margin-bottom:6px;">${fmtInspDate(i.date)}</div>
+        <div style="font-size:14.5px;line-height:1.6;color:var(--label);word-break:break-word;">${escTask(i.text)}</div>
+        <div style="margin-top:8px;">
+          <span style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:${i.bookId?'#6E52D9':'var(--label-3)'};background:${i.bookId?'#F1ECFF':'#EEF0F6'};padding:3px 9px;border-radius:8px;">${i.bookId?('📖 '+escTask(i.bookTitle||'')):'✏️ 纯随笔'}</span>
+        </div>
+      </div>`).join('') : '<div class="empty-state"><div class="empty-state-icon">💡</div><div class="empty-state-text">还没有灵感记录，点右上角「＋ 记录」写下第一条</div></div>'}
+  `;
+}
+
 function renderStudy(c){
   // 仅在首次进入（未选定日期）时默认今天；用户点击其他日期后保留选择
   if(!state.currentStudyDate){
@@ -5400,31 +6004,24 @@ function renderStudy(c){
   ensureUpcomingPlanTasks();
   const tasks = DB.study.tasks[state.currentStudyDate]||[];
   const week = getWeekDates();
+  const tab = state.studyTab || 'daily';
 
   c.innerHTML = `
-    <div class="section-title">学习打卡</div>
-    <!-- 本月汇总 + 计时器 抬头 -->
-    <div class="card" style="padding:12px;margin-bottom:8px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div style="flex:1;" onclick="toggleMonthSummary()">
-          <div style="font-size:14px;font-weight:600;color:var(--label-1);">📊 本月汇总</div>
-          <div id="monthSummaryShort" style="font-size:13px;color:var(--label-3);margin-top:2px;">${renderMonthSummaryShort()}</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span id="studyTimerDisplay" style="font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;color:${DB.study.timerActive?'var(--green)':'var(--label-1)'};">${DB.study.timerActive ? formatTimerDuration(Date.now() - DB.study.timerStart) : '00:00:00'}</span>
-          ${DB.study.timerActive ?
-            '<button class="cmp-pair-edit" style="width:36px;height:36px;font-size:16px;background:var(--red);color:#fff;" onclick="stopStudyTimer()">⏹</button>' :
-            '<button class="cmp-pair-edit" style="width:36px;height:36px;font-size:16px;background:var(--green);color:#fff;" onclick="startStudyTimer()">▶</button>'
-          }
-        </div>
-      </div>
-      <div id="monthSummaryDetail" style="display:none;margin-top:8px;border-top:.5px solid var(--separator);padding-top:8px;">
-        ${renderMonthSummary()}
+    <div class="page-head">
+      <div>
+        <div class="page-kicker">STUDY &amp; GROWTH</div>
+        <div class="page-title">逆转王者</div>
+        <div class="page-sub">年度计划 · 每日待办 · 学习任务 · 书架 · 灵感</div>
       </div>
     </div>
+    <div class="subnav">${studySubnavHTML()}</div>
 
+    <div class="study-pane" data-pane="yearly" style="display:${tab==='yearly'?'block':'none'}">
+      ${studyYearlyPaneHTML()}
+    </div>
 
-    <!-- 年月日选择器 -->
+    <div class="study-pane" data-pane="daily" style="display:${tab==='daily'?'block':'none'}">
+      <!-- 年月日选择器 -->
     <div class="card" style="padding:12px;margin-bottom:8px;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
         <div style="display:flex;gap:6px;align-items:center;">
@@ -5498,18 +6095,51 @@ function renderStudy(c){
         }).join('')}
       </div>
       `}
-    <!-- 今日待办（含大目标融合） -->
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:0 4px 8px;">
-      <div class="card-title" style="margin:0;">今日待办 (${tasks.length + (DB.study.bigGoals||[]).length})</div>
     </div>
-    <div id="taskList">
-      ${(DB.study.bigGoals||[]).map(g=>bigGoalHtml(g, state.currentStudyDate)).join('')}
-      ${tasks.length?tasks.map(t=>taskHtml(t)).join(''):((DB.study.bigGoals||[]).length?'':'<div class="empty-state"><div class="empty-state-icon">📝</div><div class="empty-state-text">暂无任务,点击下方添加</div></div>')}
-    </div>
-    <button class="report-btn" style="color:var(--green);" onclick="openAddTask()">＋ 添加学习任务</button>
-    <button class="report-btn" style="color:var(--purple);margin-top:6px;" onclick="addBigGoal()">＋ 设置大目标</button>
 
-    <!-- 书架 -->
+      <div class="pane-head">
+        <span class="pane-title">今日待办 (${tasks.length})</span>
+        <button class="link-btn" onclick="openAddTask()">＋ 添加学习任务</button>
+      </div>
+      <div id="taskList">
+        ${tasks.length ? tasks.map(t=>taskHtml(t)).join('') : '<div class="empty-state"><div class="empty-state-icon">📝</div><div class="empty-state-text">暂无任务，点右上角添加</div></div>'}
+      </div>
+    </div>
+
+    <div class="study-pane" data-pane="study" style="display:${tab==='study'?'block':'none'}">
+      <!-- 本月汇总 + 计时器 抬头 -->
+    <div class="card" style="padding:12px;margin-bottom:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="flex:1;" onclick="toggleMonthSummary()">
+          <div style="font-size:14px;font-weight:600;color:var(--label-1);">📊 本月汇总</div>
+          <div id="monthSummaryShort" style="font-size:13px;color:var(--label-3);margin-top:2px;">${renderMonthSummaryShort()}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="studyTimerDisplay" style="font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;color:${DB.study.timerActive?'var(--green)':'var(--label-1)'};">${DB.study.timerActive ? formatTimerDuration(Date.now() - DB.study.timerStart) : '00:00:00'}</span>
+          ${DB.study.timerActive ?
+            '<button class="cmp-pair-edit" style="width:36px;height:36px;font-size:16px;background:var(--red);color:#fff;" onclick="stopStudyTimer()">⏹</button>' :
+            '<button class="cmp-pair-edit" style="width:36px;height:36px;font-size:16px;background:var(--green);color:#fff;" onclick="startStudyTimer()">▶</button>'
+          }
+        </div>
+      </div>
+      <div id="monthSummaryDetail" style="display:none;margin-top:8px;border-top:.5px solid var(--separator);padding-top:8px;">
+        ${renderMonthSummary()}
+      </div>
+    </div>
+
+
+    
+      <div class="pane-head">
+        <span class="pane-title">学习大目标 (${(DB.study.bigGoals||[]).length})</span>
+        <button class="link-btn" onclick="addBigGoal()">＋ 设置大目标</button>
+      </div>
+      <div id="bigGoalList">
+        ${(DB.study.bigGoals||[]).length ? (DB.study.bigGoals||[]).map(g=>bigGoalHtml(g, state.currentStudyDate)).join('') : '<div class="empty-state"><div class="empty-state-icon">🎯</div><div class="empty-state-text">还没有长计划，点右上角添加</div></div>'}
+      </div>
+    </div>
+
+    <div class="study-pane" data-pane="books" style="display:${tab==='books'?'block':'none'}">
+      <!-- 书架 -->
     <div class="card" style="padding:12px;margin-top:12px;margin-bottom:8px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <div class="section-title" style="margin:0;font-size:18px;">📚 书架</div>
@@ -5521,6 +6151,12 @@ function renderStudy(c){
       <input class="sheet-input" id="bookSearchInput" placeholder="搜索书名或作者…" style="height:36px;padding:0 10px;font-size:14px;margin-bottom:8px;" oninput="filterBooks(this.value)">
     </div>
     <div id="bookshelf">${shelfBooksHTML()}</div>
+    <div style="height:20px;"></div>
+    </div>
+
+    <div class="study-pane" data-pane="inspire" style="display:${tab==='inspire'?'block':'none'}">
+      ${studyInspirePaneHTML()}
+    </div>
     <div style="height:20px;"></div>
   `;
 }
@@ -6071,7 +6707,7 @@ function addBookInspiration(id){
   const b = (DB.study.bookshelf||[]).find(x=>x.id===id);
   if(!b) return;
   if(!b.inspirations) b.inspirations = [];
-  b.inspirations.push({text, date: todayStr()});
+  b.inspirations.push({text, date: todayStr(), createdAt: Date.now()});
   b.lastActive = Date.now();
   saveDB();
   renderBookInspSheet(id);              // 只重刷灵感浮层，保持浮层打开可继续写
@@ -6107,19 +6743,21 @@ function delBookInspiration(id, idx){
 function getAllInspirations(){
   const all = [];
   (DB.study.freeInspirations||[]).forEach(i=>{
-    all.push({id:i.id||'', text:i.text, date:i.date, bookId:null, bookTitle:'', kind:'free'});
+    all.push({id:i.id||'', text:i.text, date:i.date, createdAt:i.createdAt||0, bookId:null, bookTitle:'', kind:'free'});
   });
   (DB.study.bookshelf||[]).forEach(b=>{
     (b.inspirations||[]).forEach(i=>{
-      all.push({id:i.id||'', text:i.text, date:i.date, bookId:b.id, bookTitle:b.title, bookColor:b.color||'#5AC8FA', kind:'book'});
+      all.push({id:i.id||'', text:i.text, date:i.date, createdAt:i.createdAt||0, bookId:b.id, bookTitle:b.title, bookColor:b.color||'#5AC8FA', kind:'book'});
     });
   });
-  // 按日期倒序（YYYY-MM-DD 可直接字符串比较，非标准格式排到最后）
+  // 按日期倒序（YYYY-MM-DD 可直接字符串比较）；同一天按新建时间倒序，保证最新一条在最前
   all.sort((a,b)=>{
-    if(/^\d{4}-\d{2}-\d{2}$/.test(a.date||'') && /^\d{4}-\d{2}-\d{2}$/.test(b.date||'')){
-      return (b.date||'').localeCompare(a.date||'');
-    }
-    return 0;
+    const ad=/^\d{4}-\d{2}-\d{2}$/.test(a.date||''), bd=/^\d{4}-\d{2}-\d{2}$/.test(b.date||'');
+    if(ad && bd){
+      const d=(b.date||'').localeCompare(a.date||'');
+      if(d!==0) return d;
+    } else if(ad !== bd){ return ad ? -1 : 1; }
+    return (b.createdAt||0)-(a.createdAt||0);
   });
   return all;
 }
@@ -6172,16 +6810,16 @@ function saveQuickInspiration(){
     const b = (DB.study.bookshelf||[]).find(x=>x.id===quickInspBookId);
     if(b){
       if(!Array.isArray(b.inspirations)) b.inspirations = [];
-      b.inspirations.push({id:'bi'+Date.now(), text, date:todayStr()});
+      b.inspirations.push({id:'bi'+Date.now(), text, date:todayStr(), createdAt: Date.now()});
       b.lastActive = Date.now();
     }
   } else {
     if(!Array.isArray(DB.study.freeInspirations)) DB.study.freeInspirations = [];
-    DB.study.freeInspirations.push({id:'fi'+Date.now()+Math.random().toString(36).slice(2,5), text, date:todayStr()});
+    DB.study.freeInspirations.push({id:'fi'+Date.now()+Math.random().toString(36).slice(2,5), text, date:todayStr(), createdAt: Date.now()});
   }
   quickInspBookId = '';
   saveDB(); closeSheet();
-  if(document.getElementById('content')) renderHome(document.getElementById('content'));
+  refreshCurrentPage();
   toast('随笔已记录');
 }
 
@@ -6258,6 +6896,7 @@ function setYearlyGoals(year, list){
   if(!DB.yearlyGoals) DB.yearlyGoals = {};
   DB.yearlyGoals[String(year)] = list.map((x,i)=>Object.assign({},x,{order:i}));
   saveDB();
+  if(typeof refreshCurrentPage==='function') refreshCurrentPage();
 }
 function toggleYearlyGoal(id){
   const y = new Date().getFullYear();
@@ -6267,7 +6906,6 @@ function toggleYearlyGoal(id){
   haptic();
   g.done = !g.done;
   setYearlyGoals(y, list);
-  if(document.getElementById('content')) renderHome(document.getElementById('content'));
 }
 function moveYearlyGoal(id, dir){
   const y = new Date().getFullYear();
@@ -6338,7 +6976,7 @@ function openYearlyGoalsEditor(){
       <input class="sheet-input" id="yearGoalInput" placeholder="如：读完 24 本书 / 通过 PETS 5" style="flex:1;min-width:0;" onkeydown="if(event.key==='Enter'){addYearlyGoal();}">
       <button class="sheet-btn sheet-btn-primary" style="width:auto;padding:0 14px;flex-shrink:0;" onclick="addYearlyGoal()">＋ 添加</button>
     </div>
-    <div class="sheet-actions"><button class="sheet-btn sheet-btn-primary" onclick="state.editingYearGoalId='';closeSheet();if(document.getElementById('content'))renderHome(document.getElementById('content'));">完成</button></div>
+    <div class="sheet-actions"><button class="sheet-btn sheet-btn-primary" onclick="state.editingYearGoalId='';closeSheet();refreshCurrentPage();">完成</button></div>
   `);
 }
 
@@ -6390,7 +7028,7 @@ function saveHomeTask(){
   if(!DB.study.tasks[ds]) DB.study.tasks[ds] = [];
   DB.study.tasks[ds].push({id:'t'+Date.now()+Math.random().toString(36).slice(2,6), text, done:false, time:cat, source:'home'});
   saveDB(); closeSheet();
-  if(document.getElementById('content')) renderHome(document.getElementById('content'));
+  refreshCurrentPage();
   toast('已添加到今日待办');
 }
 function skipHomePlanTask(ds, id){
@@ -6593,66 +7231,6 @@ function savePlanRule(id){
 }
 
 // ===== 首页「年度计划」卡片（替代原独立「今日待办」卡片） =====
-function renderYearPlanCard(){
-  const y = new Date().getFullYear();
-  const goals = getYearlyGoals(y);
-  const rules = getActivePlanRules();
-  ensureUpcomingPlanTasks();
-  const ds = todayStr();
-  const tasks = DB.study.tasks[ds]||[];
-  const collapsed = !!state.yearlyGoalsCollapsed;
-  const tick = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  return `
-    <div class="tint-card tint-orange">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-        <div style="font-size:15px;font-weight:700;color:#8A5200;">📅 年度计划</div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <button class="edit-btn" style="font-size:16px;color:#B26A00;" onclick="openYearlyGoalsEditor()" title="编辑今年想完成的事">✏️</button>
-          <button class="edit-btn" style="color:#B26A00;" onclick="state.yearlyGoalsCollapsed=!state.yearlyGoalsCollapsed;renderHome(document.getElementById('content'))">${collapsed?'展开':'收折'}</button>
-        </div>
-      </div>
-      ${!collapsed ? `
-        <div style="font-size:11px;color:var(--label-3);margin-bottom:4px;">${y} 年想做到的事情（${goals.filter(g=>g.done).length}/${goals.length}）</div>
-        ${goals.length ? goals.map(g=>`
-          <div style="display:flex;align-items:center;gap:6px;padding:4px 0;">
-            <div class="task-circle ${g.done?'done':''}" style="width:20px;height:20px;flex-shrink:0;border-color:#FF9500;background:${g.done?'#FF9500':'transparent'};" onclick="toggleYearlyGoal('${g.id}')">${tick}</div>
-            <span style="flex:1;min-width:0;font-size:13px;color:${g.done?'var(--label-3)':'var(--label)'};text-decoration:${g.done?'line-through':'none'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${g.text}</span>
-            <span style="font-size:10px;color:var(--label-3);">#${(g.order||0)+1}</span>
-          </div>`).join('') : '<div style="font-size:12px;color:var(--label-3);padding:2px 0;">点右上角 ✏️ 写下今年想完成的事</div>'}
-      ` : ''}
-      ${rules.length ? `
-        <div style="margin-top:8px;padding-top:7px;border-top:.5px solid #F0DFC4;">
-          <div style="font-size:11px;color:var(--label-3);margin-bottom:3px;">🎯 长计划同步（来自学习模块）</div>
-          ${rules.map(g=>`<div style="display:flex;align-items:center;gap:6px;padding:3px 0;font-size:13px;">
-            <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8A5200;font-weight:600;">${g.title}</span>
-            <span style="font-size:11px;color:#B26A00;font-weight:600;">${g.progress||0}%</span>
-            <span style="font-size:10px;color:var(--label-3);flex-shrink:0;">${g.deadline||''}</span>
-          </div>`).join('')}
-        </div>` : ''}
-      <div style="margin-top:8px;padding-top:7px;border-top:.5px solid #F0DFC4;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
-          <span style="font-size:13px;font-weight:600;color:#7A4A00;">今日待办 (${tasks.length})</span>
-          <button class="edit-btn" style="color:#B26A00;font-size:12px;" onclick="addHomeTask()">＋ 添加</button>
-        </div>
-        ${tasks.length ? tasks.map((t,idx)=>`
-          <div style="display:flex;align-items:center;gap:5px;padding:5px 0;border-top:.5px solid rgba(178,106,0,.12);">
-            <div class="task-circle ${t.done?'done':''}" style="width:20px;height:20px;flex-shrink:0;border-color:#FF9500;background:${t.done?'#FF9500':'transparent'};" onclick="toggleHomeTask('${ds}','${t.id}')">${tick}</div>
-            <div style="flex:1;min-width:0;">
-              <div style="font-size:13px;color:${t.done?'var(--label-3)':'var(--label)'};text-decoration:${t.done?'line-through':'none'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.text}</div>
-              <div style="margin-top:3px;">
-                <span style="display:inline-block;font-size:10px;color:${t.source==='plan'?'#8A5200':t.source==='home'?'#3A6EA5':'var(--label-3)'};background:rgba(255,255,255,.75);padding:1px 6px;border-radius:5px;">${t.source==='plan'?'长计划':t.source==='home'?'主页':'学习'}</span>
-              </div>
-            </div>
-            <button class="cmp-pair-edit" style="width:20px;height:22px;font-size:10px;flex-shrink:0;" onclick="moveHomeTask('${ds}','${t.id}',-1)" ${idx===0?'disabled':''}>↑</button>
-            <button class="cmp-pair-edit" style="width:20px;height:22px;font-size:10px;flex-shrink:0;" onclick="moveHomeTask('${ds}','${t.id}',1)" ${idx===tasks.length-1?'disabled':''}>↓</button>
-            ${t.source==='plan' ? `
-              <button class="cmp-pair-edit" style="width:20px;height:22px;font-size:10px;flex-shrink:0;" onclick="deferHomePlanTask('${ds}','${t.id}')" title="顺延到明天">⏭</button>
-              <button class="cmp-pair-edit" style="width:20px;height:22px;font-size:10px;flex-shrink:0;background:#FFEBEE;color:var(--red);" onclick="skipHomePlanTask('${ds}','${t.id}')" title="跳过今天">✕</button>` : ''}
-          </div>`).join('') : '<div style="font-size:12px;color:var(--label-3);padding:3px 0;">今日待办已清空 🎉</div>'}
-      </div>
-    </div>`;
-}
-
 function getWeekDates(){
   // 返回当前选中日期所在周的7天(周日到周六)
   const y = state.studyCalYear;
@@ -7298,7 +7876,13 @@ const TASK_TABS=[
   {key:'搁置',label:'任务搁置',color:'#FF9500'},
 ];
 function renderTask(c){
-  c.innerHTML=`<div id="taskRoot"></div>`;
+  c.innerHTML=`<div class="page-head">
+      <div>
+        <div class="page-kicker">TASK COMMISSION</div>
+        <div class="page-title">任务委托</div>
+        <div class="page-sub">心愿池 · 待实现的愿望</div>
+      </div>
+    </div><div id="taskRoot"></div>`;
   renderTaskCols();
 }
 
@@ -8186,12 +8770,12 @@ function deleteReward(id){
 
 let expenseCat='饮食吃喝';
 
-// ===== 底部悬浮圆球：导入 🪄 / 导出 🎞️ / 刷新 🔁（纯图标，无文字） =====
+// ===== 首页悬浮快捷入口：新增待办 / 记录灵感 / 添加心愿 =====
 function setFabOpen(open){
   const c = document.getElementById('fabCluster');
   if(!c) return;
   c.classList.toggle('open', !!open);
-  document.getElementById('fabToggle').textContent = open ? '×' : '⋯';
+  document.getElementById('fabToggle').textContent = open ? '×' : '＋';
 }
 function closeFabCluster(){ setFabOpen(false); }
 document.getElementById('fabToggle').onclick=(e)=>{
@@ -8199,23 +8783,24 @@ document.getElementById('fabToggle').onclick=(e)=>{
   haptic();
   setFabOpen(!document.getElementById('fabCluster').classList.contains('open'));
 };
-document.getElementById('fabImport').onclick=(e)=>{
+document.getElementById('fabTodo').onclick=(e)=>{
   e.stopPropagation();
   haptic();
   closeFabCluster();
-  document.getElementById('importFileInput').click();
+  addHomeTask();
 };
-document.getElementById('fabExport').onclick=(e)=>{
-  e.stopPropagation();
-  closeFabCluster();
-  exportData();
-};
-document.getElementById('fabRefresh').onclick=(e)=>{
+document.getElementById('fabInspire').onclick=(e)=>{
   e.stopPropagation();
   haptic();
   closeFabCluster();
-  toast('🔄 正在刷新…');
-  setTimeout(()=>{ location.href = location.pathname + '?_=' + Date.now(); }, 220);
+  openQuickInspiration();
+};
+document.getElementById('fabWish').onclick=(e)=>{
+  e.stopPropagation();
+  haptic();
+  closeFabCluster();
+  switchModule('task');
+  setTimeout(()=>{ try{ openTaskAdd(); }catch(err){} }, 120);
 };
 // 点空白处收起
 document.addEventListener('click', (e)=>{
