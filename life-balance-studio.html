@@ -6,11 +6,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="LIFE BALANCE">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=360">
-<link rel="apple-touch-icon" sizes="120x120" href="icon-120.png?v=360">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=360">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=360">
-<link rel="manifest" href="manifest.json?v=360">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#2E63F6">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon-precomposed" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=361">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=361">
+<link rel="manifest" href="manifest.json?v=361">
 <title>LIFE BALANCE STUDIO</title>
 <style>/* ===== Life Balance Studio · iOS 浅色原生风格 ===== */
 :root{
@@ -1313,7 +1315,7 @@ const DB = {
 // ===== 数据持久化(localStorage) =====
 const STORAGE_KEY = 'life_balance_studio_v1';
 const DB_VERSION = 'v3_rebuild';
-const APP_VERSION = '3.6.0'; // App 版本号（用于自检测自刷新，与仓库根目录 version.json 保持一致）
+const APP_VERSION = '3.6.1'; // App 版本号（用于自检测自刷新，与仓库根目录 version.json 保持一致）
 
 // v3.5.0 新字段兜底：旧 localStorage / 旧备份导入后结构自动补齐
 function normalizeDB(){
