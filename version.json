@@ -1,5 +1,5 @@
 {
-  "version": "3.6.1",
-  "notes": "修复 iOS 添加到主屏幕不显示自定义图标：改用 Safari 默认命名的 apple-touch-icon.png（180×180，无查询串），并补齐 apple-touch-icon-180x180.png / apple-touch-icon-precomposed.png；manifest 补充 180 与 1024 图标；其余业务逻辑不变",
+  "version": "3.6.2",
+  "notes": "恢复底部「封印宝箱」紫金渐变卡片：v3.6.0 设计系统的 .card 白色底覆盖了原渐变，导致白底白字几乎看不见；现以更高优先级还原紫色渐变与白色文字、半透明编辑按钮",
   "updatedAt": "2026-12-31"
 }
