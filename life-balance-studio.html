@@ -1768,7 +1768,7 @@ const DB = {
 // ===== 数据持久化(localStorage) =====
 const STORAGE_KEY = 'life_balance_studio_v1';
 const DB_VERSION = 'v3_rebuild';
-const APP_VERSION = '3.8.0'; // App 版本号（用于自检测自刷新，与仓库根目录 version.json 保持一致）
+const APP_VERSION = '3.8.1'; // App 版本号（用于自检测自刷新，与仓库根目录 version.json 保持一致）
 
 // v3.5.0 新字段兜底：旧 localStorage / 旧备份导入后结构自动补齐
 function normalizeDB(){
@@ -7470,6 +7470,39 @@ function saveYearlyGoalEdit(id){
   setYearlyGoals(y, list);
   openYearlyGoalsEditor();
 }
+function commitYearlyGoalDrafts(){
+  const y = new Date().getFullYear();
+  let added = false;
+  // 1) 行内编辑还没按 Enter / ✓ 的文字，点「完成」也一并保存
+  if(state.editingYearGoalId){
+    const editEl = document.getElementById('yearGoalEditInput');
+    if(editEl){
+      const text = editEl.value.trim();
+      if(text){
+        const list = getYearlyGoals(y);
+        const g = list.find(x=>x.id===state.editingYearGoalId);
+        if(g && g.text !== text){ g.text = text; setYearlyGoals(y, list); }
+      }
+    }
+    state.editingYearGoalId = '';
+  }
+  // 2) 底部输入框里写了但没点「＋ 添加」的草稿，点「完成」时一并保存
+  const input = document.getElementById('yearGoalInput');
+  const draft = ((input && input.value) || '').trim();
+  if(draft){
+    const list = getYearlyGoals(y);
+    list.push({id:'yg'+Date.now()+Math.random().toString(36).slice(2,5), text:draft, done:false, order:list.length, createdAt:Date.now()});
+    setYearlyGoals(y, list);
+    added = true;
+  }
+  return added;
+}
+function finishYearlyGoalsEditor(){
+  const added = commitYearlyGoalDrafts();
+  closeSheet();
+  refreshCurrentPage();
+  if(added) toast('已保存年度目标');
+}
 function openYearlyGoalsEditor(){
   haptic();
   const y = new Date().getFullYear();
@@ -7499,7 +7532,7 @@ function openYearlyGoalsEditor(){
       <input class="sheet-input" id="yearGoalInput" placeholder="如：读完 24 本书 / 通过 PETS 5" style="flex:1;min-width:0;" onkeydown="if(event.key==='Enter'){addYearlyGoal();}">
       <button class="sheet-btn sheet-btn-primary" style="width:auto;padding:0 14px;flex-shrink:0;" onclick="addYearlyGoal()">＋ 添加</button>
     </div>
-    <div class="sheet-actions"><button class="sheet-btn sheet-btn-primary" onclick="state.editingYearGoalId='';closeSheet();refreshCurrentPage();">完成</button></div>
+    <div class="sheet-actions"><button class="sheet-btn sheet-btn-primary" onclick="finishYearlyGoalsEditor()">完成</button></div>
   `);
 }
 
